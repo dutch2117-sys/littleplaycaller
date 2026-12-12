@@ -27,24 +27,57 @@
 .seasonnext{background:#081321;border:1px solid #ffffff22;border-radius:12px;padding:10px;text-align:center}.seasonnext svg{width:76px}.seasonnext .versus{display:flex;align-items:center;justify-content:space-around;font-size:13px}.seasonnext .versus>div{width:42%}.seasonnext .versus strong{display:block}.seasonnext .wide{margin-top:8px}.seasonnext .trophy{font-size:48px}
 .seasoncard details summary{cursor:pointer;padding:8px 0;font-weight:800}.muted{font-size:11px;color:#a6bdd4}#seasonStart:disabled{opacity:.45}#seasonTag{display:block;font-size:10px;color:#ffe36b;letter-spacing:.5px}
 @media(max-height:740px){#builder{gap:6px}#builder .preview svg{height:64px!important;width:90px!important}#builder button:not(.swatch){min-height:43px;padding:8px}}
-</style></head><body><section id="builder"><h1>BUILD YOUR TEAM</h1><p>Pick two colors for your football team!</p><div class="preview"><svg id="previewHelmet" viewBox="0 0 160 120" role="img" aria-label="Your football helmet" style="width:132px;height:99px;flex-shrink:0"><path id="helmetShell" d="M119 47C116 23 96 9 68 9C36 9 14 30 14 61C14 83 28 101 49 106L77 106Q87 106 89 96L94 76Q96 68 105 65L120 61Z" fill="#30445a" stroke="#101820" stroke-width="3" stroke-linejoin="round"/><path id="helmetStripe" d="M69 10Q100 15 110 43L118 47Q114 19 85 11Z" fill="#ffffff55"/><path d="M25 51Q31 23 60 19" fill="none" stroke="#ffffff" stroke-opacity=".24" stroke-width="4" stroke-linecap="round"/><circle cx="75" cy="79" r="9" fill="#101820" stroke="#ffffff55" stroke-width="2"/><path d="M94 71L132 70Q145 70 145 80L140 98Q138 105 129 105H92M99 87H143M123 71L119 105" fill="none" stroke="#101820" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path id="helmetMask" d="M94 71L132 70Q145 70 145 80L140 98Q138 105 129 105H92M99 87H143M123 71L119 105" fill="none" stroke="#ffffff55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="71" r="3" fill="#d9dfe5"/></svg><strong>Your team</strong></div><div class="pickrow"><button id="mainPick" aria-pressed="true">1. Main color</button><button id="secondPick" aria-pressed="false">2. Second color</button></div><p id="pickHint">Choose your main color.</p><div id="palette"></div><button id="seasonStart" disabled>START A SEASON →</button><button id="resumeSeason" class="secondary" hidden>Continue season</button><button id="startGame" disabled>PLAY FULL GAME →</button><button id="practiceGame" class="secondary" disabled>Practice offense</button></section><section id="seasonHub" hidden aria-label="Season dashboard"></section><main id="game" hidden><header><div><h1>LITTLE PLAYCALLER</h1><small>VERSION 6.0 · SEASON MODE</small><small id="seasonTag" hidden></small></div><button id="reset">New team</button></header><section class="board"><div id="match" class="match" hidden><div><span id="matchOwn" class="teamdot"></span> YOU <b id="matchScore">0</b></div><div class="gameclock"><b id="quarter">Q1</b><strong id="clock">15:00</strong><small id="possession">YOUR OFFENSE</small></div><div><span id="matchOpp" class="teamdot"></span> OPP <b id="oppScore">0</b></div></div><div class="stats"><div id="practiceScore"><small>SCORE</small><b id="score">0</b></div><div><small>DOWN & DISTANCE</small><b id="down">1st & 10</b></div><div><small>BALL ON</small><b id="pos">OWN 20</b></div></div><div class="track"><div id="progress"></div></div><div class="labels"><small id="trackStart">OWN GOAL</small><small id="trackEnd">TOUCHDOWN</small></div></section><canvas id="field" width="640" height="680" aria-label="Football field"></canvas><div class="legend"><span id="ownDot" class="teamdot"></span> Your team &nbsp; <span id="oppDot" class="teamdot"></span> Opponent &nbsp; 🏈 Ball · <span style="color:#ffe36b">━ First down</span></div><section class="controls" id="controls"></section><div class="footer"><div><b id="plays">0</b><small>PLAYS</small></div><div><b id="yards">0</b><small>TOTAL YARDS</small></div><div><b id="td">0</b><small>TOUCHDOWNS</small></div></div></main><div id="eventOverlay" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="eventTitle" hidden><div id="eventPanel" class="event-panel"></div></div><script>
+</style></head><body><section id="builder"><h1>BUILD YOUR TEAM</h1><p>Pick two colors for your football team!</p><div class="preview"><svg id="previewHelmet" viewBox="0 0 160 120" role="img" aria-label="Your football helmet" style="width:132px;height:99px;flex-shrink:0"><path id="helmetShell" d="M119 47C116 23 96 9 68 9C36 9 14 30 14 61C14 83 28 101 49 106L77 106Q87 106 89 96L94 76Q96 68 105 65L120 61Z" fill="#30445a" stroke="#101820" stroke-width="3" stroke-linejoin="round"/><path id="helmetStripe" d="M69 10Q100 15 110 43L118 47Q114 19 85 11Z" fill="#ffffff55"/><path d="M25 51Q31 23 60 19" fill="none" stroke="#ffffff" stroke-opacity=".24" stroke-width="4" stroke-linecap="round"/><circle cx="75" cy="79" r="9" fill="#101820" stroke="#ffffff55" stroke-width="2"/><path d="M94 71L132 70Q145 70 145 80L140 98Q138 105 129 105H92M99 87H143M123 71L119 105" fill="none" stroke="#101820" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path id="helmetMask" d="M94 71L132 70Q145 70 145 80L140 98Q138 105 129 105H92M99 87H143M123 71L119 105" fill="none" stroke="#ffffff55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="71" r="3" fill="#d9dfe5"/></svg><strong>Your team</strong></div><div class="pickrow"><button id="mainPick" aria-pressed="true">1. Main color</button><button id="secondPick" aria-pressed="false">2. Second color</button></div><p id="pickHint">Choose your main color.</p><div id="palette"></div><button id="seasonStart" disabled>START A SEASON →</button><button id="resumeSeason" class="secondary" hidden>Continue season</button><button id="startGame" disabled>PLAY FULL GAME →</button><button id="practiceGame" class="secondary" disabled>Practice offense</button></section><section id="seasonHub" hidden aria-label="Season dashboard"></section><main id="game" hidden><header><div><h1>LITTLE PLAYCALLER</h1><small>VERSION 6.1 · FORMATIONS</small><small id="seasonTag" hidden></small></div><button id="reset">New team</button></header><section class="board"><div id="match" class="match" hidden><div><span id="matchOwn" class="teamdot"></span> YOU <b id="matchScore">0</b></div><div class="gameclock"><b id="quarter">Q1</b><strong id="clock">15:00</strong><small id="possession">YOUR OFFENSE</small></div><div><span id="matchOpp" class="teamdot"></span> OPP <b id="oppScore">0</b></div></div><div class="stats"><div id="practiceScore"><small>SCORE</small><b id="score">0</b></div><div><small>DOWN & DISTANCE</small><b id="down">1st & 10</b></div><div><small>BALL ON</small><b id="pos">OWN 20</b></div></div><div class="track"><div id="progress"></div></div><div class="labels"><small id="trackStart">OWN GOAL</small><small id="trackEnd">TOUCHDOWN</small></div></section><canvas id="field" width="640" height="680" aria-label="Football field"></canvas><div class="legend"><span id="ownDot" class="teamdot"></span> Your team &nbsp; <span id="oppDot" class="teamdot"></span> Opponent &nbsp; 🏈 Ball · <span style="color:#ffe36b">━ First down</span></div><section class="controls" id="controls"></section><div class="footer"><div><b id="plays">0</b><small>PLAYS</small></div><div><b id="yards">0</b><small>TOTAL YARDS</small></div><div><b id="td">0</b><small>TOUCHDOWNS</small></div></div></main><div id="eventOverlay" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="eventTitle" hidden><div id="eventPanel" class="event-panel"></div></div><script>
 'use strict';const $=id=>document.getElementById(id),c=$('field').getContext('2d');c.scale(2,2);
-const O=[[104,184],[132,184],[160,184],[188,184],[216,184],[25,190],[295,190],[66,204],[254,204],[160,221],[160,272]],F=[[[29,157],[55,145],[80,158],[106,145],[141,155],[214,157],[282,154]],[[23,155],[48,143],[76,156],[101,144],[226,145],[254,157],[288,146]],[[291,157],[265,145],[240,158],[214,145],[179,155],[106,157],[38,154]]],C=[[[63,116],[90,106],[148,87],[180,83]],[[73,116],[235,38],[268,46],[289,67]],[[142,81],[177,73],[243,39],[272,48]]],R=[{i:5,n:'Short',color:'#a5e7ff',p:[[25,190],[25,136],[78,116]]},{i:7,n:'Medium',color:'#e6d7ff',p:[[66,204],[66,98],[157,80]]},{i:6,n:'Deep',color:'#ffe18a',p:[[295,190],[295,65],[251,37]]},{i:8,p:[[254,204],[254,151],[290,125]]}],RT=[[0,1,2],[0,2,1],[2,1,0]],PT=[[0,1,2],[1,2,0],[2,1,0]],lanes=[54,160,266],names=['Left','Middle','Right'];
-const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>{t=clamp(t);return t*t*(3-2*t)},mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);let g,token=0;const DLOOK=[
- [[28,155],[62,155],[94,155],[126,155],[160,155],[222,155],[288,155],[86,112],[160,108],[232,112],[160,51]],
- [[35,152],[77,152],[119,152],[160,152],[201,152],[243,152],[285,152],[64,94],[130,83],[197,83],[257,94]],
- [[74,152],[131,152],[189,152],[246,152],[48,111],[160,110],[272,111],[54,54],[123,42],[197,42],[266,54]]
-];
-const defense=()=>g.side==='def'?DLOOK[g.stance??1]:F[g.front].concat(C[g.cover]);
-const baseO=O.map(p=>p.slice());
-function arrange(){O.forEach((p,i)=>{p[0]=baseO[i][0];p[1]=baseO[i][1]});if(g.side==='def'){
- if(g.look===0){O[7]=[91,202];O[8]=[229,202];O[10]=[160,280]}
- if(g.look===2){O[7]=[48,191];O[8]=[272,191];O[10]=[200,228]}
- }R.forEach(r=>r.p[0]=O[r.i].slice())}
-function prepare(){g.front=rand(0,2);g.cover=rand(0,2);g.stance=1;g.look=rand(0,2);arrange();g.stage='call';g.last=null}
+// Approved coaching-console coordinates. Keep index order consistent across formations.
+const FORMATIONS={"runOff":[["LT",104,184],["LG",132,184],["C",160,184],["RG",188,184],["RT",216,184],["X",25,184],["Z",295,198],["TE",244,184],["FB",195,247],["QB",160,207],["RB",160,290]],"runDef":[["DE",91,156],["DT",126,156],["NT",160,156],["DT",194,156],["DE",229,156],["LB",96,115],["MLB",160,115],["LB",224,115],["CB",25,136],["CB",295,136],["S",160,52]],"passOff":[["LT",104,184],["LG",132,184],["C",160,184],["RG",188,184],["RT",216,184],["X",25,184],["Z",301,208],["SL",66,204],["TE",266,182],["QB",160,240],["RB",203,240]],"passDef":[["DE",107,154],["DT",160,152],["DT",211,149],["DE",271,133],["LB",124,113],["LB",196,113],["NB",56,135],["CB",31,89],["CB",294,86],["SS",100,47],["FS",220,47]],"balancedDef":[["DE",89,156],["DT",137,156],["DT",183,156],["DE",231,156],["OLB",86,110],["MLB",160,110],["OLB",234,110],["CB",30,139],["CB",296,140],["SS",112,54],["FS",208,54]]};
+const DEF_KEYS=['runDef','balancedDef','passDef'];
+const points=key=>FORMATIONS[key].map(p=>p.slice(1));
+const O=points('runOff'),R=[];
+const lanes=[54,160,266],names=['Left','Middle','Right'];
+const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>{t=clamp(t);return t*t*(3-2*t)},mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);let g,token=0;
+function defensiveKey(){return DEF_KEYS[g.side==='def'?(g.stance??1):(g.front??1)]||'balancedDef'}
+const defense=()=>points(defensiveKey());
+function offensiveKey(){
+ if(g.side==='def')return g.offSet||(g.look===2?'passOff':g.look===0?'runOff':(g.cover===2?'passOff':'runOff'));
+ return g.stage==='pass'?'passOff':g.stage==='run'?'runOff':g.offSet||'runOff';
+}
+function arrange(){
+ const key=offensiveKey();g.offSet=key;
+ points(key).forEach((p,i)=>O[i]=p);
+ // Short X out/slant, intermediate slot (or tight end), deep Z post, fourth outlet.
+ const middle=7,extra=8;
+ const specs=[
+ {i:5,n:'Short',color:'#a5e7ff',breakY:142,x:78,y:128},
+ {i:middle,n:'Medium',color:'#e6d7ff',breakY:110,x:key==='passOff'?145:194,y:91},
+ {i:6,n:'Deep',color:'#ffe18a',breakY:65,x:247,y:37},
+ {i:extra,n:'Outlet',color:'#c8e1ca',breakY:153,x:key==='passOff'?286:225,y:140}
+ ];
+ R.splice(0,R.length,...specs.map(r=>({...r,p:[O[r.i].slice(),[O[r.i][0],r.breakY],[r.x,r.y]]})));
+}
+function prepare(){
+ g.front=rand(0,2);g.cover=rand(0,2);g.stance=1;g.look=rand(0,2);
+ g.stage='call';g.last=null;g.offSet=g.side==='def'?(g.look===2?'passOff':g.look===0?'runOff':rand(0,1)?'passOff':'runOff'):'runOff';arrange();
+}
+function rankQuality(values){let order=values.map((v,i)=>i).sort((a,b)=>values[a]-values[b]);let q=[0,0,0];order.forEach((i,n)=>q[i]=2-n);return q}
+// Grade the actual visible defenders, not the old hard-coded left/right tables.
+function runGrades(d=defense()){
+ return rankQuality(lanes.map(x=>d.reduce((sum,p)=>sum+Math.exp(-(((p[0]-x)/44)**2))*(p[1]>140?1.6:p[1]>95?.85:.18),0)));
+}
+function passGrades(d=defense()){
+ const cover=d.filter((p,i)=>!isLineman(i));
+ return rankQuality(R.slice(0,3).map(r=>cover.reduce((sum,p)=>{
+  const end=r.p[2],bend=r.p[1];
+  return sum+Math.exp(-(dist(p,end)**2)/2200)+.38*Math.exp(-(dist(p,bend)**2)/1800);
+ },0)));
+}
+function isLineman(i){return ['DE','DT','NT'].includes(FORMATIONS[defensiveKey()][i][0])}
+function isCorner(i){return ['CB','NB'].includes(FORMATIONS[defensiveKey()][i][0])}
+function cpuTarget(grades){const best=grades.indexOf(2);return Math.random()<.55?best:rand(0,2)}
+
 function offenseColors(){return g.side==='def'?opponent:team}
 function defenseColors(){return g.side==='def'?team:opponent}
-function defHint(){return ['Heavy backfield · Run likely','Balanced formation · Either play','Spread receivers · Pass likely'][g.look]}
+function defHint(){return g.offSet==='runOff'?'Fullback and deep RB · Run likely':'Shotgun and spread receivers · Pass likely'}
 function kickType(){return g.pos>=65?'fg':'punt'}
 function opponentKicks(){return g.mode==='full'&&g.side==='def'&&g.down===4&&((g.pos<65&&g.target-g.pos>2)||(g.pos>=65&&g.pos<95&&g.target-g.pos>2))}
 
@@ -90,16 +123,16 @@ function draw(o=O,d=defense(),opt={}){
   c.fillStyle='#17251cdd';c.fillRect(111,firstY-16,98,14);
   text(g.target===100?'GOAL LINE':'FIRST DOWN',160,firstY-5,9,'#ffe36b');
  }
- if(g.stage==='run'){
+ if(g.stage==='run'&&g.side==='off'){
   [107,213].forEach(x=>line([[x,26],[x,310]],'#ffffff55',1,[4,5]));
   names.forEach((n,i)=>text(n.toUpperCase(),lanes[i],303));
  }
- if(g.stage==='pass')R.slice(0,3).forEach(r=>{line(r.p,r.color,2,[5,4]);text(r.n.toUpperCase(),r.p[2][0],r.p[2][1]-15,10,r.color)});
+ if(g.stage==='pass'&&g.side==='off')R.slice(0,3).forEach(r=>{line(r.p,r.color,2,[5,4]);text(r.n.toUpperCase(),r.p[2][0],r.p[2][1]-15,10,r.color)});
  if(opt.trail)line(opt.trail.map(project),'#ffe18aaa',3,[6,4]);
  d.forEach((p,i)=>dot(project(p),true,opt.defCarrier===i));
  o.forEach((p,i)=>dot(project(p),false,opt.carrier===i));
  let b=project(opt.ball||(opt.defCarrier!==undefined?d[opt.defCarrier]:o[opt.carrier??9]));ball(opt.ball?b:[b[0]+4,b[1]+4]);
- if(['call','run','pass'].includes(g.stage)){text('QB',O[9][0],O[9][1]+18,8);text('RB',O[10][0],Math.min(308,O[10][1]+18),8)}
+ if(['call','run','pass','defready'].includes(g.stage)){text('QB',O[9][0],O[9][1]+18,8);text('RB',O[10][0],Math.min(308,O[10][1]+18),8);if(g.offSet==='runOff')text('FB',O[8][0],Math.min(308,O[8][1]+18),8)}
  c.restore();
  c.fillStyle='#163f2a';c.fillRect(4,4,312,19);c.fillRect(4,317,312,19);
  text(g.side==='def'?'YOUR DEFENSE':'OPPONENT DEFENSE',160,17);text(g.side==='def'?'OPPONENT OFFENSE':'YOUR OFFENSE',160,330);
@@ -127,6 +160,7 @@ function controls(){
  e.innerHTML='<h2>Call your play!</h2><p>Read the defense and find open space.</p><div class="choices"><button data-act="run"><span>↑</span>RUN</button><button data-act="pass"><span>↗</span>PASS</button></div>';
  if(full&&g.down===4)e.innerHTML+='<div class="special"><button data-kick="punt">Punt</button>'+(g.pos>=65?'<button data-kick="fg">Field goal</button>':'')+'</div>';
  }}
+ if(g.stage==='defready')e.innerHTML='<h2>'+['Run stopper','Balanced defense','Pass stopper'][g.stance]+'</h2><p class="hint">'+defHint()+'</p><div class="choices"><button data-act="snap">SNAP BALL →</button><button class="secondary" data-act="defback">Change defense</button></div>';
  if(g.stage==='run')e.innerHTML='<h2>Pick a running lane</h2><p>Find a gap in the opponent’s defensive front.</p><div class="choices">'+names.map((n,i)=>'<button data-run="'+i+'"><span>'+['↖','↑','↗'][i]+'</span>'+n+'</button>').join('')+'</div><button class="wide secondary" data-act="call">Back</button>';
  if(g.stage==='pass')e.innerHTML='<h2>Pick a pass</h2><p>Which receiver has the most open space?</p><div class="choices">'+R.slice(0,3).map((r,i)=>'<button data-pass="'+i+'" style="border-top:3px solid '+r.color+'"><span>'+['↰','↗','↑'][i]+'</span>'+r.n+'</button>').join('')+'</div><button class="wide secondary" data-act="call">Back</button>';
  if(g.stage==='live')e.innerHTML='<h2>PLAY IN PROGRESS</h2><p>'+(def?'Watch your defense react!':'Watch the players and follow the football!')+'</p>';
@@ -170,11 +204,14 @@ function finish(type,gain,q,complete=true,takeaway=null){
 }
 const DEF_RUN=[[0,2],[6,11],[14,23]],DEF_PASS=[[[0,3],[8,13],[14,20]],[[1,5],[13,20],[22,31]],[[2,6],[20,28],[31,40]]],DEF_COMPLETE=[.25,.85,.98],DEF_INT=[.08,.035,.01],DEF_FUM=[.06,.025,.01];
 function defensiveCall(stance){
- if(g.stage!=='call'||g.side!=='def'||opponentKicks())return;
- g.stance=stance;
- const isPass=Math.random()<[.18,.5,.82][g.look];
- const q=stance===1?1:(stance===2)===isPass?0:2;
- const i=rand(0,2);
+ if(!['call','defready'].includes(g.stage)||g.side!=='def'||opponentKicks()||stance<0||stance>2)return;
+ g.stance=stance;g.stage='defready';draw();controls();saveActive();
+}
+function defensiveSnap(){
+ if(g.stage!=='defready'||g.side!=='def')return;
+ const isPass=Math.random()<(g.offSet==='passOff'?.82:.18);
+ const q=g.stance===1?1:(g.stance===2)===isPass?0:2;
+ const i=cpuTarget(isPass?passGrades():runGrades());
  g.stage=isPass?'pass':'run';
  if(isPass)pass(i,q,Math.random()<DEF_INT[q]?'interception':null);else run(i,q,Math.random()<DEF_FUM[q]?'fumble':null);
 }
@@ -184,16 +221,81 @@ function specialKick(kind){
  if(g.side==='def'&&(!opponentKicks()||kind!==kickType()))return;
  const def=g.side==='def',startPos=g.pos,good=kind==='fg'&&Math.random()<Math.min(.98,.72+(startPos-65)*.01);
  const endY=kind==='fg'?Math.max(28,LOS-(100-startPos)*YARD):28;
- animate(1350,t=>{let y=221+(endY-221)*ease(t);draw(O,defense(),{ball:[160+Math.sin(t*Math.PI)*22,y],message:t>.9?(kind==='punt'?'PUNT AWAY!':good?'IT IS GOOD!':'NO GOOD!'):''})},()=>{
+ animate(1350,t=>{let y=O[9][1]+(endY-O[9][1])*ease(t);draw(O,defense(),{ball:[O[9][0]+Math.sin(t*Math.PI)*22,y],message:t>.9?(kind==='punt'?'PUNT AWAY!':good?'IT IS GOOD!':'NO GOOD!'):''})},()=>{
  g.plays++;if(good){if(def)g.oppScore+=3;else g.score+=3}
  let nextPos=kind==='punt'?Math.max(20,100-Math.min(100,startPos+rand(35,45))):good?20:Math.max(20,100-startPos);
  g.last={kick:kind,good,gain:0,q:1,complete:true,change:true,nextPos};g.stage='result';board();controls();afterPlay();
  });
 }
 
-function blocks(d,ids,res=[]){let used=new Set(res),out=[];ids.forEach(i=>{let j=d.map((p,j)=>j).filter(j=>j<7&&!used.has(j)).sort((a,b)=>dist(O[i],d[a])-dist(O[i],d[b]))[0];if(j!==undefined){used.add(j);out.push({i,j,m:mix(O[i],d[j],.55)})}});return out}function moveBlocks(o,d,d0,p,t,push){p.forEach(({i,j,m})=>{let v=push*ease((t-.32)/.68);o[i]=mix(O[i],[m[0],m[1]+9-v],ease(t/.36));d[j]=mix(d0[j],[m[0],m[1]-9-v],ease(t/.4))})}function animate(ms,frame,end){let id=++token,start;g.stage='live';controls();function tick(ts){if(id!==token)return;start??=ts;let t=clamp((ts-start)/ms);frame(t);if(t<1)requestAnimationFrame(tick);else end()}requestAnimationFrame(tick)}
-function run(i,override,takeaway=null){if(g.stage!=='run')return;let q=override??RT[g.front][i],runRange=g.side==='def'?DEF_RUN[q]:[[1,3],[4,7],[9,14]][q],gain=Math.min((takeaway?99:100)-g.pos,takeaway?rand(0,3):rand(...runRange)),d0=defense(),x=lanes[i],end=[x,LOS-gain*YARD],tack=d0.map((p,j)=>j).sort((a,b)=>dist(d0[a],end)-dist(d0[b],end)).slice(0,2),pairs=blocks(d0,[0,1,2,3,4,7,8],tack),trail=[];animate([1550,1900,2350][q],t=>{let o=O.map(p=>p.slice()),d=d0.map(p=>p.slice()),rb=t<.22?mix(O[10],[160,228],ease(t/.22)):t<.55?mix([160,228],[x,184],ease((t-.22)/.33)):mix([x,184],end,ease((t-.55)/.45));o[10]=rb;o[9]=[160,221+13*ease(t/.4)];moveBlocks(o,d,d0,pairs,t,3+q*3);[5,6].forEach(j=>o[j]=[O[j][0],O[j][1]-66*ease(t)]);d0.forEach((p,j)=>{if(pairs.some(k=>k.j===j))return;let k=tack.indexOf(j),e=ease((t-.12)/.88);d[j]=mix(p,k>=0?[rb[0]+(k?-17:17),rb[1]+(k?5:-7)]:[x+(p[0]<x?-34:34),end[1]+25],k>=0?e:e*.65)});trail.push(rb);draw(o,d,{advance:gain>0?clamp((LOS-rb[1])/(gain*YARD))*gain:0,carrier:takeaway&&t>.86?undefined:t<.16?9:10,defCarrier:takeaway&&t>.92?tack[0]:undefined,ball:takeaway&&t>.86&&t<=.92?mix(rb,d[tack[0]],(t-.86)/.06):undefined,trail,message:t>.97?(takeaway?'FUMBLE RECOVERED!':g.pos+gain===100?'TOUCHDOWN!':'TACKLED!'):''})},()=>finish('run',gain,q,true,takeaway))}
-function pass(i,override,takeaway=null){if(g.stage!=='pass')return;let q=override??PT[g.cover][i],complete=!takeaway&&(g.side==='def'?Math.random()<DEF_COMPLETE[q]:q===2||Math.random()<(q===1?.82:.3)),range=(g.side==='def'?DEF_PASS:[[[2,4],[4,7],[7,12]],[[5,8],[9,13],[14,20]],[[7,12],[14,21],[22,32]]])[i][q],gain=takeaway?Math.min(99-g.pos,rand(3,15)):complete?Math.min(100-g.pos,rand(...range)):0,d0=defense(),r=R[i],target=r.p[2],tack=[7,8,9,10].sort((a,b)=>dist(d0[a],target)-dist(d0[b],target))[0],pairs=blocks(d0,[0,1,2,3,4]),qb=[160,243],end=[target[0],Math.max(27,target[1]-Math.min(24,gain))],landing=complete?target:[target[0]+(target[0]<160?-11:11),target[1]+8],trail=[];animate([2300,2550,2850][i],t=>{let o=O.map(p=>p.slice()),d=d0.map(p=>p.slice());o[9]=mix(O[9],qb,ease(t/.3));o[10]=mix(O[10],[187,207],ease(t/.4));moveBlocks(o,d,d0,pairs,t,-4);R.forEach((r,j)=>o[r.i]=t>.74&&j===i&&complete?mix(target,end,ease((t-.74)/.26)):path(r.p,t/.74));d0.forEach((p,j)=>{if(pairs.some(k=>k.j===j))return;if(j<7){d[j]=mix(p,[qb[0]+(p[0]<160?-25:25),qb[1]-15],ease(t)*.68);return}let f=j===tack?o[r.i]:o[R.slice().sort((a,b)=>dist(p,a.p[2])-dist(p,b.p[2]))[0].i],offset=j===tack&&q===2&&t<.74?28:16;d[j]=mix(p,[f[0]+(p[0]<f[0]?-offset:offset),f[1]+5],ease((t-.12)/.88)*(j===tack?1:.65))});if(takeaway){d[tack]=mix(d0[tack],[target[0],LOS-gain*YARD],ease(t/.74));}let depthScale=complete?1+(gain*YARD/Math.max(1,LOS-end[1])-1)*ease(t/.74):1;let actualY=LOS+(o[r.i][1]-LOS)*(o[r.i][1]<LOS?depthScale:1);let advance=complete&&t>=.43?Math.min(gain,Math.max(0,(LOS-actualY)/YARD)*ease((t-.43)/.31)):0;let opt={trail,advance,depthScale};if(t<.43)opt.carrier=9;else if(t<.74){let u=(t-.43)/.31;opt.ball=mix(qb,takeaway?[target[0],LOS-gain*YARD]:landing,u);opt.ball[0]+=Math.sin(Math.PI*u)*10;trail.push(opt.ball)}else if(takeaway)opt.defCarrier=tack;else if(complete)opt.carrier=r.i;else opt.ball=landing;if(t>.96)opt.message=takeaway?'INTERCEPTED!':complete?(g.pos+gain===100?'TOUCHDOWN!':'CAUGHT! · TACKLED!'):'INCOMPLETE!';draw(o,d,opt)},()=>finish('pass',gain,q,complete,takeaway))}
+// Assign blockers to actual front and perimeter positions. Prefer front defenders for the OL;
+// lead blockers choose the nearest defender threatening the chosen gap.
+function blocks(d,ids,res=[],lane=160,passing=false){
+ const used=new Set(res),out=[];
+ for(const i of ids){
+  const eligible=d.map((p,j)=>j).filter(j=>!used.has(j)&&(!passing||isLineman(j)));
+  if(!eligible.length)continue;
+  const score=j=>dist(O[i],d[j])+(i<5&&!isLineman(j)?30:0)+(i===8&&g.offSet==='runOff'?Math.abs(d[j][0]-lane)*.65:0);
+  const j=eligible.sort((a,b)=>score(a)-score(b))[0];used.add(j);out.push({i,j,m:mix(O[i],d[j],.55)});
+ }return out;
+}
+function moveBlocks(o,d,d0,p,t,push){p.forEach(({i,j,m})=>{let v=push*ease((t-.32)/.68);o[i]=mix(O[i],[m[0],m[1]+9-v],ease(t/.36));d[j]=mix(d0[j],[m[0],m[1]-9-v],ease(t/.4))})}
+function animate(ms,frame,end){let id=++token,start;g.stage='live';controls();function tick(ts){if(id!==token)return;start??=ts;let t=clamp((ts-start)/ms);frame(t);if(t<1)requestAnimationFrame(tick);else end()}requestAnimationFrame(tick)}
+function run(i,override,takeaway=null){
+ if(g.stage!=='run')return;
+ arrange();let d0=defense(),q=override??runGrades(d0)[i],runRange=g.side==='def'?DEF_RUN[q]:[[1,3],[4,7],[9,14]][q],gain=Math.min((takeaway?99:100)-g.pos,takeaway?rand(0,3):rand(...runRange));
+ let x=lanes[i],end=[x,LOS-gain*YARD],qb=O[9].slice(),rb0=O[10].slice(),handoff=[qb[0]+(rb0[0]>qb[0]?10:0),Math.max(qb[1]+13,Math.min(rb0[1],qb[1]+25))],gap=[x,Math.max(176,LOS+10)];
+ // Keep a linebacker/DB free to pursue; front defenders engage the actual blockers.
+ let candidates=d0.map((p,j)=>j).filter(j=>!isLineman(j));
+ let tack=candidates.sort((a,b)=>dist(d0[a],end)-dist(d0[b],end)).slice(0,2);
+ let ids=[0,1,2,3,4,7,8,5,6],pairs=blocks(d0,ids,tack,x),trail=[];
+ animate([1550,1900,2350][q],t=>{
+  let o=O.map(p=>p.slice()),d=d0.map(p=>p.slice());
+  let rb=t<.22?mix(rb0,handoff,ease(t/.22)):t<.55?mix(handoff,gap,ease((t-.22)/.33)):mix(gap,end,ease((t-.55)/.45));
+  o[10]=rb;o[9]=mix(qb,[qb[0],qb[1]+13],ease(t/.35));
+  moveBlocks(o,d,d0,pairs,t,3+q*3);
+  [5,6,7,8].filter(j=>!pairs.some(k=>k.i===j)).forEach(j=>o[j]=[O[j][0],O[j][1]-48*ease(t)]);
+  d0.forEach((p,j)=>{if(pairs.some(k=>k.j===j))return;let k=tack.indexOf(j),e=ease((t-.12)/.88);d[j]=mix(p,k>=0?[rb[0]+(k?-17:17),rb[1]+(k?5:-7)]:[x+(p[0]<x?-34:34),end[1]+25],k>=0?e:e*.65)});
+  trail.push(rb);
+  let loose=takeaway&&t>.86;
+  draw(o,d,{advance:gain>0?clamp((LOS-rb[1])/(gain*YARD))*gain:0,carrier:loose?undefined:t<.22?9:10,defCarrier:takeaway&&t>.92?tack[0]:undefined,ball:loose&&t<=.92?mix(rb,d[tack[0]],(t-.86)/.06):t<.09?mix(O[2],o[9],ease(t/.09)):undefined,trail,message:t>.97?(takeaway?'FUMBLE RECOVERED!':g.pos+gain===100?'TOUCHDOWN!':'TACKLED!'):''});
+ },()=>finish('run',gain,q,true,takeaway));
+}
+function pass(i,override,takeaway=null){
+ if(g.stage!=='pass')return;
+ arrange();let d0=defense(),q=override??passGrades(d0)[i],complete=!takeaway&&(g.side==='def'?Math.random()<DEF_COMPLETE[q]:q===2||Math.random()<(q===1?.82:.3));
+ let range=(g.side==='def'?DEF_PASS:[[[2,4],[4,7],[7,12]],[[5,8],[9,13],[14,20]],[[7,12],[14,21],[22,32]]])[i][q],gain=takeaway?Math.min(99-g.pos,rand(3,15)):complete?Math.min(100-g.pos,rand(...range)):0;
+ const r=R[i],qb0=O[9].slice(),qb=[qb0[0],Math.min(300,qb0[1]+(g.offSet==='runOff'?24:10))];
+ // Catch point tracks the actual yardage rather than stretching every player on the field.
+ const endY=LOS-gain*YARD,catchY=complete?Math.min(LOS-4,endY+Math.min(16,gain*YARD*.3)):takeaway?endY:r.p[2][1];
+ const target=[r.p[2][0],catchY],end=[target[0],endY];
+ const route=[r.p[0],[r.p[0][0],Math.min(r.p[0][1]-12,catchY+18)],target];
+ const landing=complete||takeaway?target:[target[0]+(target[0]<160?-11:11),target[1]+8];
+ let coverage=d0.map((p,j)=>j).filter(j=>!isLineman(j)),tack=coverage.sort((a,b)=>dist(d0[a],target)-dist(d0[b],target))[0];
+ let pairs=blocks(d0,[0,1,2,3,4],[],160,true),trail=[];
+ animate([2300,2550,2850][i],t=>{
+  let o=O.map(p=>p.slice()),d=d0.map(p=>p.slice());
+  o[9]=mix(qb0,qb,ease(t/.3));o[10]=mix(O[10],[qb[0]+27,Math.max(190,qb[1]-22)],ease(t/.4));
+  moveBlocks(o,d,d0,pairs,t,-4);
+  R.forEach((rr,j)=>{o[rr.i]=t>.74&&j===i&&complete?mix(target,end,ease((t-.74)/.26)):path(j===i?route:rr.p,t/.74)});
+  d0.forEach((p,j)=>{
+   if(pairs.some(k=>k.j===j))return;
+   if(isLineman(j)){d[j]=mix(p,[qb[0]+(p[0]<160?-25:25),qb[1]-15],ease(t)*.68);return}
+   const receiver=j===tack?r:R.slice().sort((a,b)=>dist(p,a.p[2])-dist(p,b.p[2]))[0],v=o[receiver.i],offset=j===tack&&q===2&&t<.74?28:16;
+   d[j]=mix(p,[v[0]+(p[0]<v[0]?-offset:offset),v[1]+5],ease((t-.12)/.88)*(j===tack?1:.65));
+  });
+  if(takeaway)d[tack]=mix(d0[tack],target,ease(t/.74));
+  const advance=(complete||takeaway)&&t>=.43?gain*ease((t-.43)/.57):0;
+  let opt={trail,advance};
+  if(t<.09)opt.ball=mix(O[2],o[9],ease(t/.09));
+  else if(t<.43)opt.carrier=9;
+  else if(t<.74){let u=(t-.43)/.31;opt.ball=mix(qb,landing,u);opt.ball[0]+=Math.sin(Math.PI*u)*10;trail.push(opt.ball)}
+  else if(takeaway)opt.defCarrier=tack;else if(complete)opt.carrier=r.i;else opt.ball=landing;
+  if(t>.96)opt.message=takeaway?'INTERCEPTED!':complete?(g.pos+gain===100?'TOUCHDOWN!':'CAUGHT! · TACKLED!'):'INCOMPLETE!';
+  draw(o,d,opt);
+ },()=>finish('pass',gain,q,complete,takeaway));
+}
+
 const palette=[['Aqua','#008E97'],['Orange','#FC4C02'],['Purple','#4F2683'],['Gold','#FFB81C'],['Royal blue','#003594'],['Red','#C8102E'],['Navy','#002244'],['Green','#203731'],['Black','#101820'],['Silver','#A5ACAF'],['White','#FFFFFF'],['Sky blue','#0085CA'],['Powder blue','#69B3E7'],['Burgundy','#773141'],['Brown','#311D00'],['Teal','#006778'],['Bright green','#69BE28'],['Old gold','#B3995D'],['Cardinal','#97233F'],['Deep purple','#241773']];
 let team=[null,null],opponent=['#C8102E','#FFFFFF'],slot=0;
 function paint(el,pair){el.style.background=pair[0]||'#30445a';el.style.borderColor=pair[1]||'#ffffff55'}
@@ -321,5 +423,5 @@ $('seasonStart').onclick=()=>{if(season||!team[0]||!team[1]||team[0]===team[1])r
 $('resumeSeason').onclick=()=>{if(season)showHub()};
 
 $('startGame').onclick=()=>startGame('full');$('practiceGame').onclick=()=>startGame('practice');
-$('reset').onclick=()=>{if(inSeason){if(g.stage==='live')return;saveActive();showHub()}else openBuilder()};$('controls').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.def!==undefined)return defensiveCall(+b.dataset.def);if(b.dataset.kick!==undefined)return specialKick(b.dataset.kick);if(b.dataset.run!==undefined)return run(+b.dataset.run);if(b.dataset.pass!==undefined)return pass(+b.dataset.pass);let a=b.dataset.act;if(a==='new'&&g.stage==='result')return showFinal();if(a==='next'&&g.stage==='result')return next();if(['run','pass','call'].includes(a)&&g.stage!=='live'){g.stage=a;draw();controls();saveActive()}});bootSeason();
+$('reset').onclick=()=>{if(inSeason){if(g.stage==='live')return;saveActive();showHub()}else openBuilder()};$('controls').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.def!==undefined)return defensiveCall(+b.dataset.def);if(b.dataset.kick!==undefined)return specialKick(b.dataset.kick);if(b.dataset.run!==undefined)return run(+b.dataset.run);if(b.dataset.pass!==undefined)return pass(+b.dataset.pass);let a=b.dataset.act;if(a==='new'&&g.stage==='result')return showFinal();if(a==='next'&&g.stage==='result')return next();if(a==='snap')return defensiveSnap();if(a==='defback'&&g.stage==='defready'){g.stage='call';draw();controls();saveActive();return}if(['run','pass','call'].includes(a)&&g.stage!=='live'&&g.side==='off'){g.stage=a;arrange();draw();controls();saveActive()}});bootSeason();
 </script></body></html>

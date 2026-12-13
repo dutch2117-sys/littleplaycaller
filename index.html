@@ -27,7 +27,7 @@
 .seasonnext{background:#081321;border:1px solid #ffffff22;border-radius:12px;padding:10px;text-align:center}.seasonnext svg{width:76px}.seasonnext .versus{display:flex;align-items:center;justify-content:space-around;font-size:13px}.seasonnext .versus>div{width:42%}.seasonnext .versus strong{display:block}.seasonnext .wide{margin-top:8px}.seasonnext .trophy{font-size:48px}
 .seasoncard details summary{cursor:pointer;padding:8px 0;font-weight:800}.muted{font-size:11px;color:#a6bdd4}#seasonStart:disabled{opacity:.45}#seasonTag{display:block;font-size:10px;color:#ffe36b;letter-spacing:.5px}
 @media(max-height:740px){#builder{gap:6px}#builder .preview svg{height:64px!important;width:90px!important}#builder button:not(.swatch){min-height:43px;padding:8px}}
-#saveColors:disabled{opacity:.45}.seasonnext #changeColors{margin-top:6px;min-height:44px;padding:8px}.seasonnext .color-note{font-size:11px;color:#a6bdd4;margin:5px 0 0}</style></head><body><section id="builder"><h1 id="builderTitle">BUILD YOUR TEAM</h1><p id="builderIntro">Pick two colors for your football team!</p><div class="preview"><svg id="previewHelmet" viewBox="0 0 160 120" role="img" aria-label="Your football helmet" style="width:132px;height:99px;flex-shrink:0"><path id="helmetShell" d="M119 47C116 23 96 9 68 9C36 9 14 30 14 61C14 83 28 101 49 106L77 106Q87 106 89 96L94 76Q96 68 105 65L120 61Z" fill="#30445a" stroke="#101820" stroke-width="3" stroke-linejoin="round"/><path id="helmetStripe" d="M69 10Q100 15 110 43L118 47Q114 19 85 11Z" fill="#ffffff55"/><path d="M25 51Q31 23 60 19" fill="none" stroke="#ffffff" stroke-opacity=".24" stroke-width="4" stroke-linecap="round"/><circle cx="75" cy="79" r="9" fill="#101820" stroke="#ffffff55" stroke-width="2"/><path d="M94 71L132 70Q145 70 145 80L140 98Q138 105 129 105H92M99 87H143M123 71L119 105" fill="none" stroke="#101820" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path id="helmetMask" d="M94 71L132 70Q145 70 145 80L140 98Q138 105 129 105H92M99 87H143M123 71L119 105" fill="none" stroke="#ffffff55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="71" r="3" fill="#d9dfe5"/></svg><strong>Your team</strong></div><div class="pickrow"><button id="mainPick" aria-pressed="true">1. Main color</button><button id="secondPick" aria-pressed="false">2. Second color</button></div><p id="pickHint">Choose your main color.</p><div id="palette"></div><button id="seasonStart" disabled>START A SEASON →</button><button id="resumeSeason" class="secondary" hidden>Continue season</button><button id="startGame" disabled>PLAY FULL GAME →</button><button id="practiceGame" class="secondary" disabled>Practice offense</button><button id="saveColors" hidden>Save team colors →</button><button id="cancelColors" class="secondary" hidden>Cancel</button></section><section id="seasonHub" hidden aria-label="Season dashboard"></section><main id="game" hidden><header><div><h1>LITTLE PLAYCALLER</h1><small>VERSION 6.3 · TEAM COLORS</small><small id="seasonTag" hidden></small></div><button id="reset">New team</button></header><section class="board"><div id="match" class="match" hidden><div><span id="matchOwn" class="teamdot"></span> YOU <b id="matchScore">0</b></div><div class="gameclock"><b id="quarter">Q1</b><strong id="clock">15:00</strong><small id="possession">YOUR OFFENSE</small></div><div><span id="matchOpp" class="teamdot"></span> OPP <b id="oppScore">0</b></div></div><div class="stats"><div id="practiceScore"><small>SCORE</small><b id="score">0</b></div><div><small>DOWN & DISTANCE</small><b id="down">1st & 10</b></div><div><small>BALL ON</small><b id="pos">OWN 20</b></div></div><div class="track"><div id="progress"></div></div><div class="labels"><small id="trackStart">OWN GOAL</small><small id="trackEnd">TOUCHDOWN</small></div></section><canvas id="field" width="640" height="680" aria-label="Football field"></canvas><div class="legend"><span id="ownDot" class="teamdot"></span> Your team &nbsp; <span id="oppDot" class="teamdot"></span> Opponent &nbsp; 🏈 Ball · <span style="color:#ffe36b">━ First down</span></div><section class="controls" id="controls"></section><div class="footer"><div><b id="plays">0</b><small>PLAYS</small></div><div><b id="yards">0</b><small>TOTAL YARDS</small></div><div><b id="td">0</b><small>TOUCHDOWNS</small></div></div></main><div id="eventOverlay" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="eventTitle" hidden><div id="eventPanel" class="event-panel"></div></div><script>
+#saveColors:disabled{opacity:.45}.seasonnext #changeColors{margin-top:6px;min-height:44px;padding:8px}.seasonnext .color-note{font-size:11px;color:#a6bdd4;margin:5px 0 0}#dynastyHub{max-width:500px;margin:auto;padding:16px 12px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}.dynastycard{background:#192c40;border:1px solid #34475b;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}.dynastyinfo{display:flex;align-items:center;gap:10px}.dynastyinfo svg{width:84px;flex-shrink:0}.dynastyinfo h3{font-size:17px;margin:0}.dynastyinfo p{margin:4px 0;font-size:12px}.dynastyactions{display:flex;gap:8px}.dynastyactions button{flex:1;min-height:44px;padding:8px;font-size:13px}.deletebtn{background:#663540}.confirmdelete{border:1px solid #e5a0a0;background:#351f2a;border-radius:10px;padding:10px}.confirmdelete p{margin:4px 0 10px}.dynastybadge{font-size:10px;color:#a6bdd4;letter-spacing:.5px}</style></head><body><section id="builder"><h1 id="builderTitle">BUILD YOUR TEAM</h1><p id="builderIntro">Pick two colors for your football team!</p><div class="preview"><svg id="previewHelmet" viewBox="0 0 160 120" role="img" aria-label="Your football helmet" style="width:132px;height:99px;flex-shrink:0"><path id="helmetShell" d="M119 47C116 23 96 9 68 9C36 9 14 30 14 61C14 83 28 101 49 106L77 106Q87 106 89 96L94 76Q96 68 105 65L120 61Z" fill="#30445a" stroke="#101820" stroke-width="3" stroke-linejoin="round"/><path id="helmetStripe" d="M69 10Q100 15 110 43L118 47Q114 19 85 11Z" fill="#ffffff55"/><path d="M25 51Q31 23 60 19" fill="none" stroke="#ffffff" stroke-opacity=".24" stroke-width="4" stroke-linecap="round"/><circle cx="75" cy="79" r="9" fill="#101820" stroke="#ffffff55" stroke-width="2"/><path d="M94 71L132 70Q145 70 145 80L140 98Q138 105 129 105H92M99 87H143M123 71L119 105" fill="none" stroke="#101820" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path id="helmetMask" d="M94 71L132 70Q145 70 145 80L140 98Q138 105 129 105H92M99 87H143M123 71L119 105" fill="none" stroke="#ffffff55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="71" r="3" fill="#d9dfe5"/></svg><strong>Your team</strong></div><div class="pickrow"><button id="mainPick" aria-pressed="true">1. Main color</button><button id="secondPick" aria-pressed="false">2. Second color</button></div><p id="pickHint">Choose your main color.</p><div id="palette"></div><button id="seasonStart" disabled>START NEW DYNASTY →</button><button id="resumeSeason" class="secondary" hidden>Manage dynasties</button><button id="startGame" disabled>PLAY FULL GAME →</button><button id="practiceGame" class="secondary" disabled>Practice offense</button><button id="saveColors" hidden>Save team colors →</button><button id="cancelColors" class="secondary" hidden>Cancel</button><button id="cancelDynasty" class="secondary" hidden>Back to dynasties</button></section><section id="dynastyHub" hidden aria-label="Manage dynasties"></section><section id="seasonHub" hidden aria-label="Season dashboard"></section><main id="game" hidden><header><div><h1>LITTLE PLAYCALLER</h1><small>VERSION 6.4 · DYNASTIES</small><small id="seasonTag" hidden></small></div><button id="reset">New team</button></header><section class="board"><div id="match" class="match" hidden><div><span id="matchOwn" class="teamdot"></span> YOU <b id="matchScore">0</b></div><div class="gameclock"><b id="quarter">Q1</b><strong id="clock">15:00</strong><small id="possession">YOUR OFFENSE</small></div><div><span id="matchOpp" class="teamdot"></span> OPP <b id="oppScore">0</b></div></div><div class="stats"><div id="practiceScore"><small>SCORE</small><b id="score">0</b></div><div><small>DOWN & DISTANCE</small><b id="down">1st & 10</b></div><div><small>BALL ON</small><b id="pos">OWN 20</b></div></div><div class="track"><div id="progress"></div></div><div class="labels"><small id="trackStart">OWN GOAL</small><small id="trackEnd">TOUCHDOWN</small></div></section><canvas id="field" width="640" height="680" aria-label="Football field"></canvas><div class="legend"><span id="ownDot" class="teamdot"></span> Your team &nbsp; <span id="oppDot" class="teamdot"></span> Opponent &nbsp; 🏈 Ball · <span style="color:#ffe36b">━ First down</span></div><section class="controls" id="controls"></section><div class="footer"><div><b id="plays">0</b><small>PLAYS</small></div><div><b id="yards">0</b><small>TOTAL YARDS</small></div><div><b id="td">0</b><small>TOUCHDOWNS</small></div></div></main><div id="eventOverlay" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="eventTitle" hidden><div id="eventPanel" class="event-panel"></div></div><script>
 'use strict';const $=id=>document.getElementById(id),c=$('field').getContext('2d');c.scale(2,2);
 // Approved coaching-console coordinates. Keep index order consistent across formations.
 const FORMATIONS={"runOff":[["LT",104,184],["LG",132,184],["C",160,184],["RG",188,184],["RT",216,184],["X",25,184],["Z",295,198],["TE",244,184],["FB",195,247],["QB",160,207],["RB",160,290]],"runDef":[["DE",91,156],["DT",126,156],["NT",160,156],["DT",194,156],["DE",229,156],["LB",96,115],["MLB",160,115],["LB",224,115],["CB",25,136],["CB",295,136],["S",160,52]],"passOff":[["LT",104,184],["LG",132,184],["C",160,184],["RG",188,184],["RT",216,184],["X",25,184],["Z",301,208],["SL",66,204],["TE",266,182],["QB",160,240],["RB",203,240]],"passDef":[["DE",107,154],["DT",160,152],["DT",211,149],["DE",271,133],["LB",124,113],["LB",196,113],["NB",56,135],["CB",31,89],["CB",294,86],["SS",100,47],["FS",220,47]],"balancedDef":[["DE",89,156],["DT",137,156],["DT",183,156],["DE",231,156],["OLB",86,110],["MLB",160,110],["OLB",234,110],["CB",30,139],["CB",296,140],["SS",112,54],["FS",208,54]]};
@@ -311,18 +311,20 @@ let team=[null,null],opponent=['#C8102E','#FFFFFF'],slot=0;
 function paint(el,pair){el.style.background=pair[0]||'#30445a';el.style.borderColor=pair[1]||'#ffffff55'}
 let editingSeasonColors=false;
 function renderBuilder(){$('helmetShell').setAttribute('fill',team[0]||'#30445a');$('helmetStripe').setAttribute('fill',team[1]||'#ffffff55');$('helmetMask').setAttribute('stroke',team[1]||'#a5acaf');$('mainPick').setAttribute('aria-pressed',slot===0);$('secondPick').setAttribute('aria-pressed',slot===1);$('mainPick').textContent='1. '+(palette.find(p=>p[1]===team[0])?.[0]||'Main color');$('secondPick').textContent='2. '+(palette.find(p=>p[1]===team[1])?.[0]||'Second color');$('pickHint').textContent=slot===0?'Choose your main color.':'Choose a different second color.';$('palette').innerHTML=palette.map(([n,v])=>'<button class="swatch" data-color="'+v+'" aria-pressed="'+(team[slot]===v)+'" aria-label="'+n+'"><i style="background:'+v+'"></i>'+n+'</button>').join('');$('saveColors').disabled=$('seasonStart').disabled=$('practiceGame').disabled=$('startGame').disabled=!team[0]||!team[1]||team[0]===team[1]}
+let creatingDynasty=false;
 function builderMode(edit){
  editingSeasonColors=edit;
  $('builderTitle').textContent=edit?'CHANGE TEAM COLORS':'BUILD YOUR TEAM';
  $('builderIntro').textContent=edit?'Pick your colors for the next game. Your season progress stays the same.':'Pick two colors for your football team!';
- $('seasonStart').hidden=edit||!!season;$('resumeSeason').hidden=edit||!season;
- $('startGame').hidden=edit;$('practiceGame').hidden=edit;$('saveColors').hidden=!edit;$('cancelColors').hidden=!edit;
+ $('seasonStart').hidden=edit||(!creatingDynasty&&!!season);$('resumeSeason').hidden=edit||creatingDynasty||!dynasties.length;
+ $('startGame').hidden=edit||creatingDynasty;$('practiceGame').hidden=edit||creatingDynasty;$('saveColors').hidden=!edit;$('cancelColors').hidden=!edit;$('cancelDynasty').hidden=!creatingDynasty;
+ if(creatingDynasty){$('builderTitle').textContent='NEW DYNASTY';$('builderIntro').textContent='Choose your team colors. Your other dynasties will stay saved.'}
 }
-function openBuilder(){closeOverlay();token++;inSeason=false;team=[null,null];slot=0;$('game').hidden=true;$('seasonHub').hidden=true;$('builder').hidden=false;builderMode(false);renderBuilder()}
+function openBuilder(){closeOverlay();token++;inSeason=false;creatingDynasty=false;$('dynastyHub').hidden=true;team=[null,null];slot=0;$('game').hidden=true;$('seasonHub').hidden=true;$('builder').hidden=false;builderMode(false);renderBuilder()}
 function canChangeColors(){return !!season&&!season.active&&season.phase!=='complete'&&!!nextFixture()}
 function editColors(){
  if(!canChangeColors())return;
- closeOverlay();token++;inSeason=false;team=season.colors.slice();slot=0;
+ creatingDynasty=false;$('dynastyHub').hidden=true;closeOverlay();token++;inSeason=false;team=season.colors.slice();slot=0;
  $('game').hidden=true;$('seasonHub').hidden=true;$('builder').hidden=false;builderMode(true);renderBuilder();
 }
 function saveColors(){
@@ -375,13 +377,88 @@ function showFinal(){
 
 function colorDistance(a,b){let rgb=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));let x=rgb(a),y=rgb(b);return Math.hypot(...x.map((v,i)=>v-y[i]))}
 $('mainPick').onclick=()=>{slot=0;renderBuilder()};$('secondPick').onclick=()=>{slot=1;renderBuilder()};$('palette').onclick=e=>{let b=e.target.closest('[data-color]');if(!b)return;let v=b.dataset.color;if(team[1-slot]===v){$('pickHint').textContent='Pick a different color for each spot.';return}team[slot]=v;if(slot===0)slot=1;renderBuilder()};
-function startGame(mode){inSeason=false;selectedMode=mode;if(!team[0]||!team[1]||team[0]===team[1])return;let pool=palette.map(p=>p[1]).filter(v=>!team.includes(v));let distinct=pool.filter(v=>colorDistance(v,team[0])>125);let a=(distinct.length?distinct:pool);let main=a[rand(0,a.length-1)];let rest=pool.filter(v=>v!==main);let contrast=rest.filter(v=>colorDistance(v,main)>100);let secondary=contrast.length?contrast:rest;opponent=[main,secondary[rand(0,secondary.length-1)]];paint($('ownDot'),team);paint($('oppDot'),opponent);paint($('matchOwn'),team);paint($('matchOpp'),opponent);$('builder').hidden=true;$('seasonHub').hidden=true;$('game').hidden=false;$('seasonTag').hidden=true;$('reset').textContent='New team';reset()}
+function startGame(mode){inSeason=false;$('dynastyHub').hidden=true;selectedMode=mode;if(!team[0]||!team[1]||team[0]===team[1])return;let pool=palette.map(p=>p[1]).filter(v=>!team.includes(v));let distinct=pool.filter(v=>colorDistance(v,team[0])>125);let a=(distinct.length?distinct:pool);let main=a[rand(0,a.length-1)];let rest=pool.filter(v=>v!==main);let contrast=rest.filter(v=>colorDistance(v,main)>100);let secondary=contrast.length?contrast:rest;opponent=[main,secondary[rand(0,secondary.length-1)]];paint($('ownDot'),team);paint($('oppDot'),opponent);paint($('matchOwn'),team);paint($('matchOpp'),opponent);$('builder').hidden=true;$('seasonHub').hidden=true;$('game').hidden=false;$('seasonTag').hidden=true;$('reset').textContent='New team';reset()}
 
-const SEASON_KEY='littleplaycaller.season.v1';
-let season=null,inSeason=false,storeAvailable=true;
-function loadSeason(){try{const raw=localStorage.getItem(SEASON_KEY);if(!raw)return null;const v=JSON.parse(raw);return v.version===1&&Array.isArray(v.teams)&&v.teams.length===10&&Array.isArray(v.weeks)&&v.weeks.length===8&&Array.isArray(v.playoffs)&&Array.isArray(v.colors)?v:null}catch(e){storeAvailable=false;return null}}
-function saveSeason(){if(!season)return;try{localStorage.setItem(SEASON_KEY,JSON.stringify(season));storeAvailable=true}catch(e){storeAvailable=false}}
-function bootSeason(){season=loadSeason();if(season)showHub();else openBuilder()}
+const SEASON_KEY='littleplaycaller.season.v1',DYNASTY_KEY='littleplaycaller.dynasties.v1';
+let season=null,inSeason=false,storeAvailable=true,dynasties=[],activeDynastyId=null,nextDynastyId=1,deletePending=null;
+function validSeason(v){return !!v&&v.version===1&&Array.isArray(v.teams)&&v.teams.length===10&&Array.isArray(v.weeks)&&v.weeks.length===8&&Array.isArray(v.playoffs)&&Array.isArray(v.colors)}
+function persistDynasties(){
+ try{localStorage.setItem(DYNASTY_KEY,JSON.stringify({version:1,activeId:activeDynastyId,nextId:nextDynastyId,dynasties}));storeAvailable=true;return true}catch(e){storeAvailable=false;return false}
+}
+function loadDynasties(){
+ try{
+  const raw=localStorage.getItem(DYNASTY_KEY);
+  if(raw!==null){const v=JSON.parse(raw);if(v.version!==1||!Array.isArray(v.dynasties))throw Error('Invalid dynasty data');
+   dynasties=v.dynasties.filter(d=>Number.isInteger(d.id)&&validSeason(d.season));
+   nextDynastyId=Math.max(Number(v.nextId)||1,...dynasties.map(d=>d.id+1));
+   activeDynastyId=dynasties.some(d=>d.id===v.activeId)?v.activeId:null;
+   season=dynasties.find(d=>d.id===activeDynastyId)?.season||null;
+   return;
+  }
+  const legacy=JSON.parse(localStorage.getItem(SEASON_KEY)||'null');
+  if(validSeason(legacy)){dynasties=[{id:1,season:legacy}];nextDynastyId=2;activeDynastyId=1;season=legacy;
+   if(persistDynasties()){try{localStorage.removeItem(SEASON_KEY)}catch(e){}}}
+ }catch(e){storeAvailable=false}
+}
+function saveSeason(){
+ if(!season)return;
+ const d=dynasties.find(d=>d.id===activeDynastyId);
+ if(d)d.season=season;
+ persistDynasties();
+}
+function bootSeason(){loadDynasties();if(season)showHub();else if(dynasties.length)showDynasties();else openBuilder()}
+function createDynasty(){
+ if(!team[0]||!team[1]||team[0]===team[1]||(!creatingDynasty&&season))return;
+ const colors=team.slice(),old=season;
+ // A fresh dynasty never inherits season numbers or championship totals.
+ season=null;const fresh=makeLeague(colors);season=fresh;
+ const id=nextDynastyId++;dynasties.push({id,season:fresh});activeDynastyId=id;creatingDynasty=false;
+ saveSeason();showHub();
+}
+function beginDynasty(){
+ closeOverlay();token++;inSeason=false;creatingDynasty=true;editingSeasonColors=false;
+ team=[null,null];slot=0;$('dynastyHub').hidden=true;$('seasonHub').hidden=true;$('game').hidden=true;$('builder').hidden=false;builderMode(false);renderBuilder();
+}
+function selectDynasty(id){
+ const d=dynasties.find(x=>x.id===id);if(!d)return;
+ if(season)saveSeason();
+ activeDynastyId=id;season=d.season;deletePending=null;saveSeason();showHub();
+}
+function deleteDynasty(id){
+ if(deletePending!==id||!dynasties.some(d=>d.id===id))return;
+ const before=dynasties,oldId=activeDynastyId,oldSeason=season;
+ dynasties=dynasties.filter(d=>d.id!==id);
+ if(activeDynastyId===id){activeDynastyId=null;season=null}
+ if(!persistDynasties()){
+  dynasties=before;activeDynastyId=oldId;season=oldSeason;
+  deletePending=null;showDynasties('Could not save the deletion. Your dynasty was kept.');return;
+ }
+ deletePending=null;showDynasties();
+}
+function dynastyRecord(v){
+ let w=0,l=0,t=0;for(const f of v.weeks.flat().concat(v.playoffs))if(f.result&&(f.a===0||f.b===0)){const a=f.a===0?f.result.a:f.result.b,b=f.a===0?f.result.b:f.result.a;if(a>b)w++;else if(a<b)l++;else t++}
+ return w+'–'+l+(t?'–'+t:'');
+}
+function showDynasties(message=''){
+ closeOverlay();token++;inSeason=false;creatingDynasty=false;editingSeasonColors=false;
+ $('game').hidden=true;$('builder').hidden=true;$('seasonHub').hidden=true;$('dynastyHub').hidden=false;
+ const cards=dynasties.map(d=>{
+  const v=d.season,status=v.phase==='complete'?'Season complete':v.phase==='playoffs'?'Playoffs':'Week '+v.week;
+  const active=v.active?.game,progress=active&&active.plays<60?' · Game saved at play '+active.plays:active?.plays===60?' · Final score ready':'';
+  return '<div class="dynastycard"><div class="dynastyinfo">'+helmetArt(v.colors)+'<div><div class="dynastybadge">'+(d.id===activeDynastyId?'CURRENT DYNASTY':'SAVED DYNASTY')+'</div><h3>Dynasty '+d.id+'</h3><p>Season '+v.number+' · '+status+' · '+dynastyRecord(v)+'</p><p>'+v.trophies+' championship'+(v.trophies===1?'':'s')+progress+'</p></div></div><div class="dynastyactions"><button data-load-dynasty="'+d.id+'">Continue</button><button class="deletebtn" data-delete-dynasty="'+d.id+'">Delete</button></div>'+(deletePending===d.id?'<div class="confirmdelete"><strong>Delete Dynasty '+d.id+'?</strong><p>This permanently removes its games, records and trophies from this browser.</p><div class="dynastyactions"><button class="secondary" data-cancel-delete="1">Keep dynasty</button><button class="deletebtn" data-confirm-delete="'+d.id+'">Yes, delete</button></div></div>':'')+'</div>'
+ }).join('');
+ $('dynastyHub').innerHTML='<div class="hubhead"><div><h1>YOUR DYNASTIES</h1><small>Little Playcaller</small></div><button id="dynastyMenu" class="secondary">Main menu</button></div><button id="newDynasty" class="wide">+ Start new dynasty</button>'+(cards||'<div class="seasoncard"><p>No saved dynasties yet. Start one to play your first season.</p></div>')+'<p class="muted">'+(message|| (storeAvailable?'Each dynasty is saved separately on this browser.':'Browser storage is unavailable. Progress may not be saved.'))+'</p>';
+ $('dynastyMenu').onclick=()=>{deletePending=null;openBuilder()};$('newDynasty').onclick=()=>{deletePending=null;beginDynasty()};
+}
+$('dynastyHub').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.loadDynasty!==undefined)selectDynasty(Number(b.dataset.loadDynasty));
+ else if(b.dataset.deleteDynasty!==undefined){deletePending=Number(b.dataset.deleteDynasty);showDynasties()}
+ else if(b.dataset.cancelDelete!==undefined){deletePending=null;showDynasties()}
+ else if(b.dataset.confirmDelete!==undefined)deleteDynasty(Number(b.dataset.confirmDelete));
+});
+$('cancelDynasty').onclick=()=>{creatingDynasty=false;showDynasties()};
+
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rand(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
 function makeLeague(colors){
  const pool=palette.map(p=>p[1]).filter(c=>!colors.includes(c)),names=shuffle(['Sharks','Dragons','Wolves','Hawks','Bears','Vipers','Rhinos','Titans','Falcons','Stallions','Bison','Panthers']);
@@ -435,7 +512,7 @@ function showShootout(){
  $('eventContinue').onclick=()=>{let you=Math.random()<.78,them=Math.random()<.78;if(you!==them){if(you)g.score+=3;else g.oppScore+=3;g.shootout=true;board();saveActive();showFinal()}else{$('eventPanel').innerHTML='<div class="event-kicker">PLAYOFF OVERTIME</div><h2 id="eventTitle">STILL TIED!</h2><p>'+(you?'Both kicks are good.':'Both kicks missed.')+' Try another round.</p><button id="eventContinue" class="wide">Kick again →</button>';$('eventContinue').onclick=showShootout}}
 }
 function showHub(){
- closeOverlay();token++;inSeason=false;editingSeasonColors=false;team=season.colors.slice();$('builder').hidden=true;$('game').hidden=true;$('seasonHub').hidden=false;
+ closeOverlay();token++;inSeason=false;editingSeasonColors=false;creatingDynasty=false;team=season.colors.slice();$('dynastyHub').hidden=true;$('builder').hidden=true;$('game').hidden=true;$('seasonHub').hidden=false;
  const rankings=standings(),overall=standings(true).find(r=>r.id===0),rank=rankings.findIndex(r=>r.id===0)+1,f=season.active?currentFixture():nextFixture();
  const status=season.phase==='complete'?(season.champion===0?'LEAGUE CHAMPION!':season.reason==='runner-up'?'Championship runner-up':season.reason==='missed'?'Season complete · Missed playoffs':'Season complete · Eliminated'):season.phase==='playoffs'?'PLAYOFFS':'REGULAR SEASON · WEEK '+season.week;
  function row(x){let t=season.teams[x.rival],r=x.result,our=r?(x.a===0?r.a:r.b):null,their=r?(x.a===0?r.b:r.a):null,tag=r?(our>their?'W':our<their?'L':'T')+' '+our+'–'+their:season.active?.id===x.id?'In progress':x===f?'Up next':'—';return '<div class="matchrow '+(x===f&&!r?'upnext':'')+'"><small>'+fixtureLabel(x)+'</small>'+helmetArt(t.colors)+'<span class="rival">'+t.name+'</span><strong class="'+(r?(our>their?'w':our<their?'l':'t'):'')+'">'+tag+'</strong></div>'}
@@ -444,8 +521,8 @@ function showHub(){
  else if(season.phase==='complete')nextHtml='<div class="seasonnext"><div class="trophy">'+(season.champion===0?'🏆':'🏈')+'</div><h2>'+status+'</h2><p>League champion: '+season.teams[season.champion].name+'</p><button id="nextSeason" class="wide">Start next season →</button></div>';
  const playoffRows=season.playoffs.map(x=>'<div class="matchrow"><small>'+fixtureLabel(x)+'</small><span class="rival">'+season.teams[x.a].name+' vs '+season.teams[x.b].name+'</span><strong>'+(x.result?x.result.a+'–'+x.result.b:'TBD')+'</strong></div>').join('');
  const table=rankings.map((r,i)=>'<tr class="'+(i<4?'qualifier ':'')+(r.id===0?'yourow':'')+'"><td>'+(i+1)+'</td><td><span class="tiny" style="background:'+season.teams[r.id].colors[0]+';border-color:'+season.teams[r.id].colors[1]+'"></span>'+season.teams[r.id].name+'</td><td>'+recordText(r)+'</td><td>'+r.pf+'</td><td>'+r.pa+'</td></tr>').join('');
- $('seasonHub').innerHTML='<div class="hubhead"><div><h1>LITTLE PLAYCALLER</h1><small>SEASON '+season.number+'</small></div><button id="seasonMenu" class="secondary">Main menu</button></div><div class="seasonhero">'+helmetArt(season.colors)+'<div><small>'+status+'</small><div class="record">'+recordText(overall)+'</div><p>#'+rank+' in league · '+season.trophies+' title'+(season.trophies===1?'':'s')+'</p></div></div>'+nextHtml+'<div class="seasoncard"><h3>Your schedule</h3>'+season.weeks.map(w=>row(w.find(hasUser))).join('')+'</div>'+(playoffRows?'<div class="seasoncard"><h3>Playoff bracket</h3>'+playoffRows+'</div>':'')+'<div class="seasoncard"><h3>League standings</h3><p class="muted">Top 4 qualify · Regular-season results only</p><table><thead><tr><th>#</th><th>Team</th><th>W–L</th><th>PF</th><th>PA</th></tr></thead><tbody>'+table+'</tbody></table></div><div class="seasoncard"><details><summary>League scores</summary>'+season.weeks.filter(w=>w.some(x=>x.result)).map((w,i)=>'<p><strong>Week '+(i+1)+'</strong></p>'+w.map(x=>'<div class="matchrow"><span class="rival">'+season.teams[x.a].name+' vs '+season.teams[x.b].name+'</span><strong>'+(x.result?x.result.a+'–'+x.result.b:'—')+'</strong></div>').join('')).join('')+'</details></div><p class="muted">'+(storeAvailable?'Progress saved on this browser.':'Browser storage unavailable. Progress may be lost when you close the page.')+'</p>';
- $('seasonMenu').onclick=openBuilder;
+ $('seasonHub').innerHTML='<div class="hubhead"><div><h1>LITTLE PLAYCALLER</h1><small>DYNASTY '+activeDynastyId+' · SEASON '+season.number+'</small></div><button id="seasonMenu" class="secondary">Dynasties</button></div><div class="seasonhero">'+helmetArt(season.colors)+'<div><small>'+status+'</small><div class="record">'+recordText(overall)+'</div><p>#'+rank+' in league · '+season.trophies+' title'+(season.trophies===1?'':'s')+'</p></div></div>'+nextHtml+'<div class="seasoncard"><h3>Your schedule</h3>'+season.weeks.map(w=>row(w.find(hasUser))).join('')+'</div>'+(playoffRows?'<div class="seasoncard"><h3>Playoff bracket</h3>'+playoffRows+'</div>':'')+'<div class="seasoncard"><h3>League standings</h3><p class="muted">Top 4 qualify · Regular-season results only</p><table><thead><tr><th>#</th><th>Team</th><th>W–L</th><th>PF</th><th>PA</th></tr></thead><tbody>'+table+'</tbody></table></div><div class="seasoncard"><details><summary>League scores</summary>'+season.weeks.filter(w=>w.some(x=>x.result)).map((w,i)=>'<p><strong>Week '+(i+1)+'</strong></p>'+w.map(x=>'<div class="matchrow"><span class="rival">'+season.teams[x.a].name+' vs '+season.teams[x.b].name+'</span><strong>'+(x.result?x.result.a+'–'+x.result.b:'—')+'</strong></div>').join('')).join('')+'</details></div><p class="muted">'+(storeAvailable?'Progress saved on this browser.':'Browser storage unavailable. Progress may be lost when you close the page.')+'</p>';
+ $('seasonMenu').onclick=()=>{deletePending=null;showDynasties()};
  if(f&&(!f.result||season.active))$('seasonPlay').onclick=playSeason;
  if(canChangeColors())$('changeColors').onclick=editColors;
  if(season.phase==='complete'&&!season.active)$('nextSeason').onclick=()=>{season=makeLeague(season.colors);saveSeason();showHub()};
@@ -459,8 +536,8 @@ function playSeason(){
  else{season.active={id:f.id,game:null,opponentColors:opponent.slice()};reset()}
 }
 function leaveFinished(){closeOverlay();season.active=null;saveSeason();showHub()}
-$('seasonStart').onclick=()=>{if(season||!team[0]||!team[1]||team[0]===team[1])return;season=makeLeague(team);saveSeason();showHub()};
-$('resumeSeason').onclick=()=>{if(season)showHub()};
+$('seasonStart').onclick=createDynasty;
+$('resumeSeason').onclick=()=>{deletePending=null;showDynasties()};
 
 $('startGame').onclick=()=>startGame('full');$('practiceGame').onclick=()=>startGame('practice');
 $('reset').onclick=()=>{if(inSeason){if(g.stage==='live')return;saveActive();showHub()}else openBuilder()};$('controls').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.def!==undefined)return defensiveCall(+b.dataset.def);if(b.dataset.kick!==undefined)return specialKick(b.dataset.kick);if(b.dataset.run!==undefined)return run(+b.dataset.run);if(b.dataset.pass!==undefined)return pass(+b.dataset.pass);let a=b.dataset.act;if(a==='new'&&g.stage==='result')return showFinal();if(a==='next'&&g.stage==='result')return next();if(a==='snap')return defensiveSnap();if(a==='defback'&&g.stage==='defready'){g.stage='call';draw();controls();saveActive();return}if(['run','pass','call'].includes(a)&&g.stage!=='live'&&g.side==='off'){g.stage=a;arrange();draw();controls();saveActive()}});bootSeason();

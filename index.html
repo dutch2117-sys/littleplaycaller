@@ -40,7 +40,7 @@
 .book-entry{min-height:38px!important;padding:7px!important;background:#30445a;font-size:13px}.book-options{display:flex;gap:5px;margin:4px 0}.book-options button{flex:1;min-height:40px;padding:5px;font-size:12px;background:#30445a}.book-options button[aria-pressed=true]{background:#2862c4;outline:2px solid #ffe36b;outline-offset:-2px}
 .book-actions{display:flex;gap:5px;margin-top:5px}.book-actions button{flex:1;min-height:44px;padding:7px;font-size:13px}.book-actions button:first-child{flex:2}
 @media(max-width:600px) and (orientation:portrait){.book-grid button{min-height:40px}.book-toggle button{min-height:34px}.book-options button{min-height:39px}.book-entry{min-height:36px!important}.book-actions button{min-height:42px}}
-</style></head><body><section id="builder"><h1 id="builderTitle">BUILD YOUR TEAM</h1><p id="builderIntro">Pick two colors for your football team!</p><div class="preview"><svg id="previewHelmet" viewBox="0 0 160 120" role="img" aria-label="Your football helmet" style="width:132px;height:99px;flex-shrink:0"><path id="helmetShell" d="M119 47C116 23 96 9 68 9C36 9 14 30 14 61C14 83 28 101 49 106L77 106Q87 106 89 96L94 76Q96 68 105 65L120 61Z" fill="#30445a" stroke="#101820" stroke-width="3" stroke-linejoin="round"/><path id="helmetStripe" d="M69 10Q100 15 110 43L118 47Q114 19 85 11Z" fill="#ffffff55"/><path d="M25 51Q31 23 60 19" fill="none" stroke="#ffffff" stroke-opacity=".24" stroke-width="4" stroke-linecap="round"/><circle cx="75" cy="79" r="9" fill="#101820" stroke="#ffffff55" stroke-width="2"/><path d="M94 71L132 70Q145 70 145 80L140 98Q138 105 129 105H92M99 87H143M123 71L119 105" fill="none" stroke="#101820" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path id="helmetMask" d="M94 71L132 70Q145 70 145 80L140 98Q138 105 129 105H92M99 87H143M123 71L119 105" fill="none" stroke="#ffffff55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="71" r="3" fill="#d9dfe5"/></svg><strong>Your team</strong></div><div class="pickrow"><button id="mainPick" aria-pressed="true">1. Main color</button><button id="secondPick" aria-pressed="false">2. Second color</button></div><p id="pickHint">Choose your main color.</p><div id="palette"></div><button id="seasonStart" disabled>START NEW DYNASTY →</button><button id="resumeSeason" class="secondary" hidden>Manage dynasties</button><button id="startGame" disabled>PLAY FULL GAME →</button><button id="practiceGame" class="secondary" disabled>Practice offense</button><button id="saveColors" hidden>Save team colors →</button><button id="cancelColors" class="secondary" hidden>Cancel</button><button id="cancelDynasty" class="secondary" hidden>Back to dynasties</button></section><section id="dynastyHub" hidden aria-label="Manage dynasties"></section><section id="seasonHub" hidden aria-label="Season dashboard"></section><main id="game" hidden><header><div><h1>LITTLE PLAYCALLER</h1><small>VERSION 8.0 · PLAYBOOK</small><small id="seasonTag" hidden></small></div><button id="reset">New team</button></header><section class="board"><div id="match" class="match" hidden><div><span id="matchOwn" class="teamdot"></span> YOU <b id="matchScore">0</b></div><div class="gameclock"><b id="quarter">Q1</b><strong id="clock">15:00</strong><small id="possession">YOUR OFFENSE</small></div><div><span id="matchOpp" class="teamdot"></span> OPP <b id="oppScore">0</b></div></div><div class="stats"><div id="practiceScore"><small>SCORE</small><b id="score">0</b></div><div><small>DOWN & DISTANCE</small><b id="down">1st & 10</b></div><div><small>BALL ON</small><b id="pos">OWN 20</b></div></div><div class="track"><div id="progress"></div></div><div class="labels"><small id="trackStart">OWN GOAL</small><small id="trackEnd">TOUCHDOWN</small></div></section><canvas id="field" width="640" height="680" aria-label="Football field"></canvas><div class="legend"><span id="ownDot" class="teamdot"></span> Your team &nbsp; <span id="oppDot" class="teamdot"></span> Opponent &nbsp; 🏈 Ball · <span style="color:#ffe36b">━ First down</span></div><section class="controls" id="controls"></section><div class="footer"><div><b id="plays">0</b><small>PLAYS</small></div><div><b id="yards">0</b><small>TOTAL YARDS</small></div><div><b id="td">0</b><small>TOUCHDOWNS</small></div></div></main><div id="eventOverlay" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="eventTitle" hidden><div id="eventPanel" class="event-panel"></div></div><script>
+.book-actions button:disabled{opacity:.45;cursor:default}</style></head><body><section id="builder"><h1 id="builderTitle">BUILD YOUR TEAM</h1><p id="builderIntro">Pick two colors for your football team!</p><div class="preview"><svg id="previewHelmet" viewBox="0 0 160 120" role="img" aria-label="Your football helmet" style="width:132px;height:99px;flex-shrink:0"><path id="helmetShell" d="M119 47C116 23 96 9 68 9C36 9 14 30 14 61C14 83 28 101 49 106L77 106Q87 106 89 96L94 76Q96 68 105 65L120 61Z" fill="#30445a" stroke="#101820" stroke-width="3" stroke-linejoin="round"/><path id="helmetStripe" d="M69 10Q100 15 110 43L118 47Q114 19 85 11Z" fill="#ffffff55"/><path d="M25 51Q31 23 60 19" fill="none" stroke="#ffffff" stroke-opacity=".24" stroke-width="4" stroke-linecap="round"/><circle cx="75" cy="79" r="9" fill="#101820" stroke="#ffffff55" stroke-width="2"/><path d="M94 71L132 70Q145 70 145 80L140 98Q138 105 129 105H92M99 87H143M123 71L119 105" fill="none" stroke="#101820" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path id="helmetMask" d="M94 71L132 70Q145 70 145 80L140 98Q138 105 129 105H92M99 87H143M123 71L119 105" fill="none" stroke="#ffffff55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="71" r="3" fill="#d9dfe5"/></svg><strong>Your team</strong></div><div class="pickrow"><button id="mainPick" aria-pressed="true">1. Main color</button><button id="secondPick" aria-pressed="false">2. Second color</button></div><p id="pickHint">Choose your main color.</p><div id="palette"></div><button id="seasonStart" disabled>START NEW DYNASTY →</button><button id="resumeSeason" class="secondary" hidden>Manage dynasties</button><button id="startGame" disabled>PLAY FULL GAME →</button><button id="practiceGame" class="secondary" disabled>Practice offense</button><button id="saveColors" hidden>Save team colors →</button><button id="cancelColors" class="secondary" hidden>Cancel</button><button id="cancelDynasty" class="secondary" hidden>Back to dynasties</button></section><section id="dynastyHub" hidden aria-label="Manage dynasties"></section><section id="seasonHub" hidden aria-label="Season dashboard"></section><main id="game" hidden><header><div><h1>LITTLE PLAYCALLER</h1><small>VERSION 8.1 · SMART DEFENSE</small><small id="seasonTag" hidden></small></div><button id="reset">New team</button></header><section class="board"><div id="match" class="match" hidden><div><span id="matchOwn" class="teamdot"></span> YOU <b id="matchScore">0</b></div><div class="gameclock"><b id="quarter">Q1</b><strong id="clock">15:00</strong><small id="possession">YOUR OFFENSE</small></div><div><span id="matchOpp" class="teamdot"></span> OPP <b id="oppScore">0</b></div></div><div class="stats"><div id="practiceScore"><small>SCORE</small><b id="score">0</b></div><div><small>DOWN & DISTANCE</small><b id="down">1st & 10</b></div><div><small>BALL ON</small><b id="pos">OWN 20</b></div></div><div class="track"><div id="progress"></div></div><div class="labels"><small id="trackStart">OWN GOAL</small><small id="trackEnd">TOUCHDOWN</small></div></section><canvas id="field" width="640" height="680" aria-label="Football field"></canvas><div class="legend"><span id="ownDot" class="teamdot"></span> Your team &nbsp; <span id="oppDot" class="teamdot"></span> Opponent &nbsp; 🏈 Ball · <span style="color:#ffe36b">━ First down</span></div><section class="controls" id="controls"></section><div class="footer"><div><b id="plays">0</b><small>PLAYS</small></div><div><b id="yards">0</b><small>TOTAL YARDS</small></div><div><b id="td">0</b><small>TOUCHDOWNS</small></div></div></main><div id="eventOverlay" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="eventTitle" hidden><div id="eventPanel" class="event-panel"></div></div><script>
 'use strict';const $=id=>document.getElementById(id),c=$('field').getContext('2d');c.scale(2,2);
 // Approved coaching-console coordinates. Keep index order consistent across formations.
 const FORMATIONS={"runOff":[["LT",104,184],["LG",132,184],["C",160,184],["RG",188,184],["RT",216,184],["X",25,184],["Z",295,198],["TE",244,184],["FB",195,247],["QB",160,207],["RB",160,290]],"runDef":[["DE",91,156],["DT",126,156],["NT",160,156],["DT",194,156],["DE",229,156],["LB",96,115],["MLB",160,115],["LB",224,115],["CB",25,136],["CB",295,136],["S",160,52]],"passOff":[["LT",104,184],["LG",132,184],["C",160,184],["RG",188,184],["RT",216,184],["X",25,184],["Z",301,208],["SL",66,204],["TE",266,182],["QB",160,240],["RB",203,240]],"passDef":[["DE",107,154],["DT",160,152],["DT",211,149],["DE",271,133],["LB",124,113],["LB",196,113],["NB",56,135],["CB",31,89],["CB",294,86],["SS",100,47],["FS",220,47]],"balancedDef":[["DE",89,156],["DT",137,156],["DT",183,156],["DE",231,156],["OLB",86,110],["MLB",160,110],["OLB",234,110],["CB",30,139],["CB",296,140],["SS",112,54],["FS",208,54]]};
@@ -63,7 +63,12 @@ const O=points('runOff'),R=[];
 const lanes=[54,160,266],names=['Left','Middle','Right'];
 const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>{t=clamp(t);return t*t*(3-2*t)},mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);let g,token=0;
 function defensiveKey(){return DEF_KEYS[g.side==='def'?(g.stance??1):(g.front??1)]||'balancedDef'}
-const defense=()=>points(defensiveKey());
+const defense=()=>points(defensiveKey()).map((p,i)=>{
+ if(g.side!=='off'||!g.shade)return p;
+ const role=FORMATIONS[defensiveKey()][i][0];
+ const shift=['CB','NB'].includes(role)?0:['DE','DT','NT'].includes(role)?9:18;
+ return [Math.max(16,Math.min(304,p[0]+g.shade*shift)),p[1]];
+});
 function offensiveKey(){
  if(g.side==='def')return g.offSet||(g.look===2?'passOff':g.look===0?'runOff':(g.cover===2?'passOff':'runOff'));
  return g.stage==='pass'?'passOff':g.stage==='run'?'runOff':g.offSet||'runOff';
@@ -82,8 +87,29 @@ function arrange(){
  R.splice(0,R.length,...specs.map(r=>({...r,p:[O[r.i].slice(),[O[r.i][0],r.breakY],[r.x,r.y]]})));
 }
 function prepare(){
- g.front=rand(0,2);g.cover=rand(0,2);g.stance=1;g.look=rand(0,2);
- g.stage='call';g.last=null;g.book=null;g.bookChoice=null;g.offSet=g.side==='def'?(g.look===2?'passOff':g.look===0?'runOff':rand(0,1)?'passOff':'runOff'):'runOff';arrange();
+ g.front=rand(0,2);g.cover=rand(0,2);g.stance=1;g.look=rand(0,2);g.shade=0;if(g.side==='off')prepareSmartDefense();
+ g.stage='call';g.last=null;g.book=null;g.bookChoice=null;g.simpleChoice=null;g.offSet=g.side==='def'?(g.look===2?'passOff':g.look===0?'runOff':rand(0,1)?'passOff':'runOff'):'runOff';arrange();
+}
+// Learn only from snapped offensive plays, never from browsing diagrams.
+function recentCalls(){return Array.isArray(g.recentCalls)?g.recentCalls:[]}
+function prepareSmartDefense(){
+ const last=recentCalls().slice(-4),runs=last.filter(v=>v.type==='run').length,passes=last.length-runs;
+ if((runs>=3||passes>=3)&&Math.random()<.72)g.front=runs>=3?0:2;
+ const left=last.filter(v=>v.area===0).length,right=last.filter(v=>v.area===2).length;
+ g.shade=left>=2&&left>right&&Math.random()<.8?-1:right>=2&&right>left&&Math.random()<.8?1:rand(-1,1);
+}
+function areaOf(x){return x<112?0:x>208?2:1}
+function fatigueOf(type,key,choice,area){
+ const recent=recentCalls(),last=recent.slice(-4);
+ const same=last.filter(v=>v.type===type&&v.key===key&&v.choice===choice).length;
+ const family=last.filter(v=>v.type===type).length;
+ const sector=last.filter(v=>v.type===type&&v.area===area).length;
+ return Math.min(.38,Math.max(0,same-1)*.085+Math.max(0,family-2)*.035+Math.max(0,sector-2)*.035);
+}
+function rememberCall(type,key,choice,area){g.recentCalls=recentCalls().concat({type,key,choice,area}).slice(-6)}
+function defenseRead(){
+ const names=['Run-heavy front','Balanced front','Pass-heavy coverage'];
+ return names[g.front]+(g.shade<0?' · Shaded left':g.shade>0?' · Shaded right':' · Even alignment');
 }
 function rankQuality(values){let order=values.map((v,i)=>i).sort((a,b)=>values[a]-values[b]);let q=[0,0,0];order.forEach((i,n)=>q[i]=2-n);return q}
 // Grade the actual visible defenders, not the old hard-coded left/right tables.
@@ -149,11 +175,12 @@ function draw(o=O,d=defense(),opt={}){
   c.fillStyle='#17251cdd';c.fillRect(111,firstY-16,98,14);
   text(g.target===100?'GOAL LINE':'FIRST DOWN',160,firstY-5,9,'#ffe36b');
  }
- if(g.stage==='run'&&g.side==='off'){
+ if(g.stage==='run'&&g.side==='off'&&g.simpleChoice==null){
   [107,213].forEach(x=>line([[x,26],[x,310]],'#ffffff55',1,[4,5]));
   names.forEach((n,i)=>text(n.toUpperCase(),lanes[i],303));
  }
- if(g.stage==='pass'&&g.side==='off')R.slice(0,3).forEach(r=>{line(r.p,r.color,2,[5,4]);text(r.n.toUpperCase(),r.p[2][0],r.p[2][1]-15,10,r.color)});
+ if(g.stage==='pass'&&g.side==='off')R.slice(0,3).forEach((r,i)=>{const active=g.simpleChoice===i;bookArrow(r.p,active?'#ffe36b':g.simpleChoice==null?r.color:'#ffffff77',active?3:1.6);text(r.n.toUpperCase(),r.p[2][0],r.p[2][1]-12,9,active?'#ffe36b':r.color)});
+ if(g.stage==='run'&&g.side==='off'&&g.simpleChoice!=null)drawSimpleRunPreview(g.simpleChoice);
  if(g.stage==='bookready'&&g.side==='off')drawBookPreview();
  if(opt.trail)line(opt.trail.map(project),'#ffe18aaa',3,[6,4]);
  const defNumbers=JERSEYS[defensiveKey()],offNumbers=JERSEYS[g.offSet]||JERSEYS.runOff;
@@ -172,7 +199,7 @@ function board(){
  $('score').textContent=g.score;$('matchScore').textContent=g.score;$('oppScore').textContent=g.oppScore;
  $('quarter').textContent='Q'+g.quarter;$('clock').textContent=Math.max(0,g.quarter*15-g.plays)+':00';
  $('possession').textContent=g.plays===60&&full?'FINAL':def?'YOUR DEFENSE':'YOUR OFFENSE';
- $('down').textContent=g.last?.safety?'SAFETY':g.last?.td?'TD!':g.last?.takeaway?'TAKEAWAY':g.last?.turnover?'TURNOVER':g.last?.kick?(g.last.kick==='fg'?'FG':'PUNT'):['','1st','2nd','3rd','4th'][g.down]+' & '+(g.target===100?'Goal':Math.max(0,g.target-g.pos));
+ $('down').textContent=g.last?.safety?'SAFETY':g.last?.td?'TD!':g.last?.takeaway?(def?'TAKEAWAY':'INTERCEPTED'):g.last?.turnover?'TURNOVER':g.last?.kick?(g.last.kick==='fg'?'FG':'PUNT'):['','1st','2nd','3rd','4th'][g.down]+' & '+(g.target===100?'Goal':Math.max(0,g.target-g.pos));
  const own=def?g.pos>50:g.pos<50;
  $('pos').textContent=g.pos===0?'SAFETY':g.pos===100?'TD':g.pos===50?'50':(own?'YOUR ':'OPP ')+Math.min(g.pos,100-g.pos);
  $('progress').style.width=g.pos+'%';$('trackStart').textContent=def?'OPP GOAL':'YOUR GOAL';$('trackEnd').textContent=def?'YOUR GOAL':'TOUCHDOWN';
@@ -185,21 +212,21 @@ function controls(){
  if(opponentKicks())e.innerHTML='<h2>Opponent '+(kickType()==='fg'?'field goal':'punt')+'</h2><p>Fourth down. Get ready for the kick.</p><button class="wide" data-kick="'+kickType()+'">'+(kickType()==='fg'?'Defend the field goal':'Receive the punt')+'</button>';
  else e.innerHTML='<h2>Call your defense!</h2><p class="hint">'+defHint()+'</p><div class="choices defcalls"><button data-def="0">Stop Run<small>Crowd the line</small></button><button data-def="1">Balanced<small>Protect both</small></button><button data-def="2">Stop Pass<small>Cover receivers</small></button></div>';
  }else{
- e.innerHTML='<h2>Call your play!</h2><p>Read the defense and find open space.</p><div class="choices"><button data-act="run"><span>↑</span>RUN</button><button data-act="pass"><span>↗</span>PASS</button></div>';
+ e.innerHTML='<h2>Call your play!</h2><p>'+defenseRead()+'</p><div class="choices"><button data-act="run"><span>↑</span>RUN</button><button data-act="pass"><span>↗</span>PASS</button></div>';
  e.innerHTML+='<button class="wide book-entry" data-act="bookrun">Expanded playbook →</button>';
  if(full&&g.down===4)e.innerHTML+='<div class="special"><button data-kick="punt">Punt</button>'+(g.pos>=65?'<button data-kick="fg">Field goal</button>':'')+'</div>';
  }}
  if(['bookrun','bookpass','bookready'].includes(g.stage)&&!def)e.innerHTML=bookControls();
  if(g.stage==='defready')e.innerHTML='<h2>'+['Run stopper','Balanced defense','Pass stopper'][g.stance]+'</h2><p class="hint">'+defHint()+'</p><div class="choices"><button data-act="snap">SNAP BALL →</button><button class="secondary" data-act="defback">Change defense</button></div>';
- if(g.stage==='run')e.innerHTML='<h2>Pick a running lane</h2><p>Find a gap in the opponent’s defensive front.</p><div class="choices">'+names.map((n,i)=>'<button data-run="'+i+'"><span>'+['↖','↑','↗'][i]+'</span>'+n+'</button>').join('')+'</div><button class="wide secondary" data-act="call">Back</button>';
- if(g.stage==='pass')e.innerHTML='<h2>Pick a pass</h2><p>Which receiver has the most open space?</p><div class="choices">'+R.slice(0,3).map((r,i)=>'<button data-pass="'+i+'" style="border-top:3px solid '+r.color+'"><span>'+['↰','↗','↑'][i]+'</span>'+r.n+'</button>').join('')+'</div><button class="wide secondary" data-act="call">Back</button>';
+ if(g.stage==='run')e.innerHTML=simpleControls('run');
+ if(g.stage==='pass')e.innerHTML=simpleControls('pass');
  if(g.stage==='live')e.innerHTML='<h2>PLAY IN PROGRESS</h2><p>'+(def?'Watch your defense react!':'Watch the players and follow the football!')+'</p>';
  if(g.stage==='result'){
  let r=g.last,final=full&&g.plays===60,half=full&&g.plays===30,quarterEnd=full&&(g.plays===15||g.plays===45);
- let headline=r.safety?'SAFETY!':r.takeaway==='interception'?'INTERCEPTION!':r.takeaway==='fumble'?'FUMBLE RECOVERY!':r.kick==='fg'?(r.good?'FIELD GOAL!':'MISSED FIELD GOAL'):r.kick==='punt'?'PUNT':r.td?(def?'OPPONENT TOUCHDOWN':'TOUCHDOWN!'):r.turnover?(def?'DEFENSIVE STOP!':'TURNOVER ON DOWNS'):r.first?(def?'OPPONENT FIRST DOWN':'FIRST DOWN!'):!r.complete?(def?'PASS BROKEN UP!':'INCOMPLETE PASS!'):def?(r.gain<=3?'GREAT STOP!':r.gain<=7?'NICE TACKLE!':'BIG GAIN ALLOWED'):r.type==='pass'?'PASS COMPLETE!':r.gain<0?'TACKLED FOR LOSS!':r.gain===0?'NO GAIN!':r.gain<=3?'TOUGH RUN!':r.gain<=8?'NICE RUN!':'BIG RUN!';
- let msg=r.safety?(full?'The defense earns two points. Possession changes.':'Start another drive from the 20.'):r.takeaway?'Your defense takes the ball away!':r.kick==='fg'?(r.good?'Three points.':'No points.'):r.kick==='punt'?'Possession changes.':r.td?(full?'Seven points, including the extra point.':'Six points!'):r.turnover?(def?'Your offense takes over.':'Possession changes.'):def?(r.q===0?'Great defensive read!':r.q===1?'Good effort!':'The offense found space.'):!r.complete?'The receiver was covered.':r.type==='run'?(r.gain<=0?'The defense won that play. Try again.':r.gain>=15?'The runner broke free!':r.gain>=9?'Nice gain!':'Keep looking for open space.'):r.q===2?'Great read! You found open space.':'Keep looking for open space.';
+ let headline=r.safety?'SAFETY!':r.takeaway==='interception'?(def?'INTERCEPTION!':'PASS INTERCEPTED!'):r.takeaway==='fumble'?'FUMBLE RECOVERY!':r.kick==='fg'?(r.good?'FIELD GOAL!':'MISSED FIELD GOAL'):r.kick==='punt'?'PUNT':r.td?(def?'OPPONENT TOUCHDOWN':'TOUCHDOWN!'):r.turnover?(def?'DEFENSIVE STOP!':'TURNOVER ON DOWNS'):r.first?(def?'OPPONENT FIRST DOWN':'FIRST DOWN!'):!r.complete?(def?'PASS BROKEN UP!':'INCOMPLETE PASS!'):def?(r.gain<=3?'GREAT STOP!':r.gain<=7?'NICE TACKLE!':'BIG GAIN ALLOWED'):r.type==='pass'?'PASS COMPLETE!':r.gain<0?'TACKLED FOR LOSS!':r.gain===0?'NO GAIN!':r.gain<=3?'TOUGH RUN!':r.gain<=8?'NICE RUN!':'BIG RUN!';
+ let msg=r.safety?(full?'The defense earns two points. Possession changes.':'Start another drive from the 20.'):r.takeaway?(def?'Your defense takes the ball away!':'The opponent takes possession. Try a different read next time.'):r.kick==='fg'?(r.good?'Three points.':'No points.'):r.kick==='punt'?'Possession changes.':r.td?(full?'Seven points, including the extra point.':'Six points!'):r.turnover?(def?'Your offense takes over.':'Possession changes.'):def?(r.q===0?'Great defensive read!':r.q===1?'Good effort!':'The offense found space.'):!r.complete?'The receiver was covered.':r.type==='run'?(r.gain<=0?'The defense won that play. Try again.':r.gain>=15?'The runner broke free!':r.gain>=9?'Nice gain!':'Keep looking for open space.'):r.q===2?'Great read! You found open space.':'Keep looking for open space.';
  let boundary=final?(g.score>g.oppScore?'YOU WIN!':g.score<g.oppScore?'GAME OVER':'TIE GAME')+' '+g.score+'–'+g.oppScore:half?'HALFTIME · '+g.score+'–'+g.oppScore:quarterEnd?'END OF QUARTER '+g.quarter:'';
- let gain=r.takeaway?'Your ball!':r.kick?(r.kick==='fg'?(r.good?'+3 points':'0 points'):'Change of possession'):(def||r.gain<=0?'':'+' )+r.gain+(def?' yards allowed':' yards');
+ let gain=r.takeaway?(def?'Your ball!':'Opponent ball!'):r.kick?(r.kick==='fg'?(r.good?'+3 points':'0 points'):'Change of possession'):(def||r.gain<=0?'':'+' )+r.gain+(def?' yards allowed':' yards');
  let btn=final?'Play again':half?'Start second half':quarterEnd?'Start quarter '+(g.quarter+1):r.change?(full?(def?'Take the ball':'Play defense'):'Start next drive'):'Next play';
  e.innerHTML='<div class="result">'+(boundary?'<div class="endgame">'+boundary+'</div>':'')+'<h2>'+headline+'</h2>'+(g.book?'<small>'+PLAYBOOK[g.book].name+'</small>':'')+'<div class="gain">'+gain+'</div><p>'+msg+(half?' Opponent starts at its own 20.':'')+'</p></div><button class="wide" data-act="'+(final?'new':'next')+'">'+btn+' →</button>';
  }
@@ -224,9 +251,9 @@ function next(){
 function finish(type,gain,q,complete=true,takeaway=null){
  if(g.stage!=='live')return;
  const def=g.side==='def',full=g.mode==='full';
- gain=Math.max(-g.pos,Math.min((takeaway?99:100)-g.pos,gain));g.pos+=gain;g.plays++;if(!def){g.yards+=gain;if(type==='run')g.longestRun=Math.max(g.longestRun||0,gain);if(type==='pass'&&complete)g.longestPass=Math.max(g.longestPass||0,gain)}
+ gain=Math.max(-g.pos,Math.min((takeaway?99:100)-g.pos,gain));g.pos+=gain;g.plays++;if(!def&&!takeaway){g.yards+=gain;if(type==='run')g.longestRun=Math.max(g.longestRun||0,gain);if(type==='pass'&&complete)g.longestPass=Math.max(g.longestPass||0,gain)}
  if(g.pos===0){if(full){if(def)g.score+=2;else g.oppScore+=2}g.last={type,gain,q,complete:true,safety:true,td:false,first:false,turnover:false,change:true,nextPos:20};g.stage='result';board();controls();afterPlay();return}
- if(takeaway){if(takeaway==='interception')g.interceptions++;else g.fumbles++;g.last={type,gain,q,complete:false,takeaway,td:false,first:false,turnover:true,change:true,nextPos:100-g.pos};g.stage='result';board();controls();afterPlay();return}
+ if(takeaway){if(def){if(takeaway==='interception')g.interceptions++;else g.fumbles++;}g.last={type,gain,q,complete:false,takeaway,td:false,first:false,turnover:true,change:true,nextPos:100-g.pos};g.stage='result';board();controls();afterPlay();return}
  let td=g.pos===100,first=!td&&g.pos>=g.target,turnover=!td&&!first&&g.down===4;
  if(td){if(def)g.oppScore+=7;else{g.score+=full?7:6;g.td++}}
  else if(first){g.down=1;g.target=Math.min(100,g.pos+10)}
@@ -274,12 +301,52 @@ function moveBlocks(o,d,d0,p,t,push){p.forEach(({i,j,m})=>{let v=push*ease((t-.3
 function animate(ms,frame,end){let id=++token,start;g.stage='live';controls();function tick(ts){if(id!==token)return;start??=ts;let t=clamp((ts-start)/ms);frame(t);if(t<1)requestAnimationFrame(tick);else end()}requestAnimationFrame(tick)}
 // Approved offensive run distributions: [defensive formation][direction][outcome].
 const OFF_RUN_RANGES=[[-4,-1],[0,0],[1,3],[4,7],[8,8],[9,14],[15,24],[25,40]];
-const OFF_RUN_WEIGHTS=[[[2,3,5,5,8,64,8,5],[5,8,77,5,2,1,1,1],[3,4,6,71,8,5,2,1]],[[2,3,5,5,8,64,8,5],[5,8,77,5,2,1,1,1],[3,4,6,71,8,5,2,1]],[[2,3,5,5,8,64,8,5],[5,8,77,5,2,1,1,1],[3,4,6,71,8,5,2,1]]];
-function sampleOffRun(front,direction){
- const row=(OFF_RUN_WEIGHTS[front]||OFF_RUN_WEIGHTS[1])[direction];
+// Basic run probabilities: poor / average / good, each with a chance of any outcome.
+const OFF_RUN_WEIGHTS=[[14,12,37,23,5,6,2,1],[7,7,24,36,8,12,4,2],[3,4,12,25,10,31,10,5]];
+function weightedRun(row){
  let roll=Math.random()*100;
  for(let i=0;i<row.length;i++){if(roll<row[i])return rand(...OFF_RUN_RANGES[i]);roll-=row[i]}
  return rand(...OFF_RUN_RANGES[7]);
+}
+function mixRunGrade(q,penalty){
+ const base=OFF_RUN_WEIGHTS[q],poor=OFF_RUN_WEIGHTS[0];
+ return base.map((v,i)=>v*(1-penalty)+poor[i]*penalty);
+}
+function basicRunGrade(front,direction){
+ // Base fronts favor different gaps. Shading changes the better side.
+ const q=[[1,0,1],[1,1,1],[2,2,2]][front][direction];
+ const shade=g.shade||0;
+ return Math.max(0,Math.min(2,q+(direction===1?0:shade===direction-1?-1:shade===1-direction?1:0)));
+}
+function sampleOffRun(front,direction,penalty=0){return weightedRun(mixRunGrade(basicRunGrade(front,direction),penalty))}
+function simpleControls(type){
+ const isRun=type==='run',choices=isRun?names:R.slice(0,3).map(r=>r.n);
+ return '<h2>'+(isRun?'Pick a running lane':'Pick a pass')+'</h2><p>'+defenseRead()+'</p><div class="book-options">'+choices.map((n,i)=>'<button data-simplechoice="'+i+'" aria-pressed="'+(g.simpleChoice===i)+'">'+n+'</button>').join('')+'</div><div class="book-actions"><button data-act="simplesnap" '+(g.simpleChoice==null?'disabled':'')+'>SNAP BALL →</button><button class="secondary" data-act="call">Back</button></div>';
+}
+function chooseSimple(i){if(g.side!=='off'||!['run','pass'].includes(g.stage)||!Number.isInteger(i)||i<0||i>2)return;g.simpleChoice=i;draw();controls();saveActive()}
+function simpleSnap(){if(g.side!=='off'||g.simpleChoice==null)return;if(g.stage==='run')run(g.simpleChoice);else if(g.stage==='pass')pass(g.simpleChoice)}
+function drawSimpleRunPreview(i){
+ const x=lanes[i],qb=O[9],rb=O[10];bookArrow([rb,[qb[0],qb[1]+24],[x,LOS+10],[x,LOS-45]],'#ffe36b',3);
+ const pairs=blocks(defense(),[0,1,2,3,4,7,8],[],x);pairs.forEach(({i,m})=>bookArrow([O[i],m],'#a5e7ff',1.5));
+}
+function passBalance(depth,front,penalty,route,concept='basic'){
+ // Short throws stay dependable, deep throws offer larger rewards but are riskier.
+ const rates=[[.88,.75,.56],[.80,.66,.42],[.72,.52,.25]];
+ const picks=[[.015,.025,.045],[.02,.04,.065],[.03,.055,.095]];
+ const shade=g.shade||0,area=areaOf(route.p.at(-1)[0]),side=area-1;
+ const shading=side===0?0:shade===side?-.09:shade===-side?.06:0;
+ const adjustment=concept==='slants'?.015:concept==='flood'?.025:concept==='verticals'?-.02:0;
+ const completion=Math.max(.15,Math.min(.94,rates[front][depth]+shading+adjustment-penalty));
+ const interception=Math.min(.19,picks[front][depth]+penalty*.18+(shading<0?.02:0));
+ return {completion,interception};
+}
+function offensivePassOutcome(depth,route,concept,key,choice,range){
+ const area=areaOf(route.p.at(-1)[0]),penalty=fatigueOf('pass',key,choice,area),odds=passBalance(depth,g.front,penalty,route,concept);
+ rememberCall('pass',key,choice,area);
+ const roll=Math.random(),takeaway=roll<odds.interception?'interception':null,complete=!takeaway&&roll<odds.interception+odds.completion;
+ // On interceptions, use catch spot for possession but credit no offensive yards.
+ const gain=takeaway?Math.min(99-g.pos,Math.max(0,Math.round((LOS-route.p.at(-1)[1])/YARD))):complete?Math.min(100-g.pos,rand(...range)):0;
+ return {complete,takeaway,gain,odds};
 }
 // Expanded calls are separate from the approved simple run and pass tables.
 const PLAYBOOK={
@@ -297,7 +364,7 @@ function bookControls(){
   return '<h2>Expanded playbook</h2><div class="book-toggle"><button data-act="bookrun" aria-pressed="'+(type==='run')+'">RUN CONCEPTS</button><button data-act="bookpass" aria-pressed="'+(type==='pass')+'">PASS CONCEPTS</button></div><div class="book-grid">'+Object.entries(PLAYBOOK).filter(([k,p])=>p.type===type).map(([k,p])=>'<button data-book="'+k+'">'+p.name+'<small>'+p.desc+'</small></button>').join('')+'</div><button class="wide secondary book-entry" data-act="call">Back to simple plays</button>';
  }
  const p=PLAYBOOK[g.book];if(!p)return '<button data-act="bookrun" class="wide">Playbook</button>';
- return '<h2>'+p.name+'</h2><p>'+p.hint+'</p><div class="book-options">'+p.choices.map((v,i)=>'<button data-bookchoice="'+i+'" aria-pressed="'+(i===g.bookChoice)+'">'+v+'</button>').join('')+'</div><div class="book-actions"><button data-act="booksnap">SNAP BALL →</button><button data-act="'+(p.type==='run'?'bookrun':'bookpass')+'" class="secondary">Back</button></div>';
+ return '<h2>'+p.name+'</h2><p>'+defenseRead()+' · '+p.hint+'</p><div class="book-options">'+p.choices.map((v,i)=>'<button data-bookchoice="'+i+'" aria-pressed="'+(i===g.bookChoice)+'">'+v+'</button>').join('')+'</div><div class="book-actions"><button data-act="booksnap">SNAP BALL →</button><button data-act="'+(p.type==='run'?'bookrun':'bookpass')+'" class="secondary">Back</button></div>';
 }
 function bookMenu(type){
  if(g.side!=='off'||!['call','run','pass','bookrun','bookpass','bookready'].includes(g.stage))return;
@@ -349,11 +416,10 @@ function bookRunGrade(p,plan,d){
  let l=load(plan.x),other=load(320-plan.x),delta=l>other+.5?-1:l<other-.5?1:0;
  return Math.max(0,Math.min(2,p.fit[g.front]+delta));
 }
-function sampleBookRun(q){
- let roll=Math.random()*100,row=BOOK_RUN_WEIGHTS[q];for(let i=0;i<row.length;i++){if(roll<row[i])return rand(...OFF_RUN_RANGES[i]);roll-=row[i]}return rand(...OFF_RUN_RANGES[7]);
-}
+function sampleBookRun(q,penalty=0){return weightedRun(BOOK_RUN_WEIGHTS[q].map((v,i)=>v*(1-penalty)+BOOK_RUN_WEIGHTS[0][i]*penalty))}
 function playBookRun(key,choice){
- const p=PLAYBOOK[key],plan=bookRunPlan(key,choice),d0=defense(),q=bookRunGrade(p,plan,d0),gain=Math.max(-g.pos,Math.min(100-g.pos,sampleBookRun(q))),end=[plan.x,LOS-gain*YARD],trail=[];
+ const p=PLAYBOOK[key],plan=bookRunPlan(key,choice),d0=defense(),q=bookRunGrade(p,plan,d0),area=areaOf(plan.x),penalty=fatigueOf('run',key,choice,area),gain=Math.max(-g.pos,Math.min(100-g.pos,sampleBookRun(q,penalty))),end=[plan.x,LOS-gain*YARD],trail=[];
+ rememberCall('run',key,choice,area);
  const tack=d0.map((_,i)=>i).filter(i=>!isLineman(i)).sort((a,b)=>dist(d0[a],end)-dist(d0[b],end)).slice(0,2);
  const special=plan.pull===null?[]:[plan.pull,8];
  const pairs=blocks(d0,[0,1,2,3,4,7,8,5,6].filter(i=>!special.includes(i)),tack,plan.x);
@@ -387,16 +453,16 @@ function bookPassGrade(p,r,d){
 }
 function playBookPass(key,choice){
  const p=PLAYBOOK[key],routes=bookRoutes(key),r=routes[choice],d0=defense(),q=bookPassGrade(p,r,d0);
- const rates=key==='slants'?[.48,.72,.9]:key==='flood'?[.4,.66,.85]:[.25,.5,.75];
- const range=key==='slants'?[4,13]:key==='flood'?[[1,7],[8,16],[16,26]][choice]:[17,34];
- const complete=Math.random()<rates[q],gain=complete?Math.min(100-g.pos,rand(...range)):0;
- const endY=LOS-gain*YARD,target0=r.p.at(-1),catchY=complete?Math.min(LOS-3,Math.max(endY,target0[1])):target0[1],target=[target0[0],catchY],end=[target[0],endY];
+ const depth=key==='slants'?0:key==='flood'?choice:2;
+ const range=key==='slants'?[3,10]:key==='flood'?[[1,7],[7,16],[15,27]][choice]:[16,31];
+ const {complete,takeaway,gain}=offensivePassOutcome(depth,r,key,key,choice,range);
+ const endY=LOS-gain*YARD,target0=r.p.at(-1),catchY=takeaway?endY:complete?Math.min(LOS-3,Math.max(endY,target0[1])):target0[1],target=[target0[0],catchY],end=[target[0],endY];
  // Retain the designed route shape, compressing its depth for the catch/goal line.
- const depth=LOS-target0[1],ratio=depth>0?(LOS-catchY)/depth:1;
+ const routeDepth=LOS-target0[1],ratio=routeDepth>0?(LOS-catchY)/routeDepth:1;
  const chosenRoute=r.p.map((v,i)=>i===0?v:[v[0],LOS+(v[1]-LOS)*ratio]);chosenRoute[chosenRoute.length-1]=target;
  const qb=[O[9][0],O[9][1]+10],pairs=blocks(d0,[0,1,2,3,4],[],160,true),trail=[];
  const tack=d0.map((_,i)=>i).filter(i=>!isLineman(i)).sort((a,b)=>dist(d0[a],target)-dist(d0[b],target))[0];
- const landing=complete?target:[Math.max(16,Math.min(304,target[0]+(target[0]<160?-12:12))),target[1]+5];
+ const landing=complete||takeaway?target:[Math.max(16,Math.min(304,target[0]+(target[0]<160?-12:12))),target[1]+5];
  animate(key==='slants'?2100:key==='flood'?2600:2900,t=>{
   let o=O.map(v=>v.slice()),d=d0.map(v=>v.slice());
   o[9]=mix(O[9],qb,ease(t/.28));o[10]=mix(O[10],[qb[0]+27,qb[1]-22],ease(t/.4));moveBlocks(o,d,d0,pairs,t,-4);
@@ -405,10 +471,11 @@ function playBookPass(key,choice){
    const rr=j===tack?r:routes.slice().sort((a,b)=>dist(v,a.p.at(-1))-dist(v,b.p.at(-1)))[0],pos=o[rr.i];
    d[j]=mix(v,[pos[0]+(v[0]<pos[0]?-15:15),pos[1]+5],ease((t-.12)/.88)*(j===tack?1:.65));
   });
-  const opt={trail,advance:complete&&t>=.43?gain*ease((t-.43)/.57):0};
-  if(t<.09)opt.ball=mix(O[2],o[9],ease(t/.09));else if(t<.43)opt.carrier=9;else if(t<.74){let u=(t-.43)/.31;opt.ball=mix(qb,landing,u);opt.ball[0]+=Math.sin(Math.PI*u)*8;trail.push(opt.ball)}else if(complete)opt.carrier=r.i;else opt.ball=landing;
-  if(t>.96)opt.message=complete?(g.pos+gain===100?'TOUCHDOWN!':'CAUGHT! · TACKLED!'):'INCOMPLETE!';draw(o,d,opt);
- },()=>finish('pass',gain,q,complete));
+  if(takeaway)d[tack]=mix(d0[tack],target,ease(t/.74));
+  const opt={trail,advance:(complete||takeaway)&&t>=.43?gain*ease((t-.43)/.57):0};
+  if(t<.09)opt.ball=mix(O[2],o[9],ease(t/.09));else if(t<.43)opt.carrier=9;else if(t<.74){let u=(t-.43)/.31;opt.ball=mix(qb,landing,u);opt.ball[0]+=Math.sin(Math.PI*u)*8;trail.push(opt.ball)}else if(takeaway)opt.defCarrier=tack;else if(complete)opt.carrier=r.i;else opt.ball=landing;
+  if(t>.96)opt.message=takeaway?'INTERCEPTED!':complete?(g.pos+gain===100?'TOUCHDOWN!':'CAUGHT! · TACKLED!'):'INCOMPLETE!';draw(o,d,opt);
+ },()=>finish('pass',gain,q,complete,takeaway));
 }
 function bookSnap(){
  const p=PLAYBOOK[g.book];if(g.side!=='off'||g.stage!=='bookready'||!p||!Number.isInteger(g.bookChoice)||g.bookChoice<0||g.bookChoice>=p.choices.length)return;
@@ -416,7 +483,8 @@ function bookSnap(){
 }
 function run(i,override,takeaway=null){
  if(g.stage!=='run')return;
- arrange();let d0=defense(),q=override??runGrades(d0)[i],rawGain=g.side==='def'?(takeaway?rand(0,3):rand(...DEF_RUN[q])):sampleOffRun(g.front,i),gain=Math.max(-g.pos,Math.min((takeaway?99:100)-g.pos,rawGain)),visualQ=g.side==='def'?q:gain<=3?0:gain<=8?1:2;
+ arrange();let d0=defense(),q=g.side==='def'?(override??runGrades(d0)[i]):basicRunGrade(g.front,i),penalty=g.side==='off'?fatigueOf('run','basic',i,i):0,rawGain=g.side==='def'?(takeaway?rand(0,3):rand(...DEF_RUN[q])):sampleOffRun(g.front,i,penalty),gain=Math.max(-g.pos,Math.min((takeaway?99:100)-g.pos,rawGain)),visualQ=g.side==='def'?q:gain<=3?0:gain<=8?1:2;
+ if(g.side==='off')rememberCall('run','basic',i,i);
  let x=lanes[i],end=[x,LOS-gain*YARD],qb=O[9].slice(),rb0=O[10].slice(),handoff=[qb[0]+(rb0[0]>qb[0]?10:0),Math.max(qb[1]+13,Math.min(rb0[1],qb[1]+25))],gap=[x,Math.max(LOS+10,end[1]+(gain<0?8:0))];
  // Keep a linebacker/DB free to pursue; front defenders engage the actual blockers.
  let candidates=d0.map((p,j)=>j).filter(j=>!isLineman(j));
@@ -436,8 +504,13 @@ function run(i,override,takeaway=null){
 }
 function pass(i,override,takeaway=null){
  if(g.stage!=='pass')return;
- arrange();let d0=defense(),q=override??passGrades(d0)[i],complete=!takeaway&&(g.side==='def'?Math.random()<DEF_COMPLETE[q]:q===2||Math.random()<(q===1?.82:.3));
- let range=(g.side==='def'?DEF_PASS:[[[2,4],[4,7],[7,12]],[[5,8],[9,13],[14,20]],[[7,12],[14,21],[22,32]]])[i][q],gain=takeaway?Math.min(99-g.pos,rand(3,15)):complete?Math.min(100-g.pos,rand(...range)):0;
+ arrange();let d0=defense(),q=override??passGrades(d0)[i],complete,gain;
+ if(g.side==='def'){
+  complete=!takeaway&&Math.random()<DEF_COMPLETE[q];
+  gain=takeaway?Math.min(99-g.pos,rand(3,15)):complete?Math.min(100-g.pos,rand(...DEF_PASS[i][q])):0;
+ }else{
+  const outcome=offensivePassOutcome(i,R[i],'basic','basic',i,[[3,9],[7,17],[16,30]][i]);complete=outcome.complete;takeaway=outcome.takeaway;gain=outcome.gain;
+ }
  const r=R[i],qb0=O[9].slice(),qb=[qb0[0],Math.min(300,qb0[1]+(g.offSet==='runOff'?24:10))];
  // Catch point tracks the actual yardage rather than stretching every player on the field.
  const endY=LOS-gain*YARD,catchY=complete?Math.min(LOS-4,endY+Math.min(16,gain*YARD*.3)):takeaway?endY:r.p[2][1];
@@ -518,7 +591,7 @@ function openOverlay(html,celebrate,colors){
 function afterPlay(){
  saveActive();
  let r=g.last,def=g.side==='def';
- if(r.takeaway||r.td){showCelebration();return}
+ if((r.takeaway&&def)||r.td){showCelebration();return}
  if(g.mode==='full'&&g.plays===60)showFinal();
 }
 function showCelebration(){
@@ -769,5 +842,5 @@ $('seasonStart').onclick=createDynasty;
 $('resumeSeason').onclick=()=>{deletePending=null;showDynasties()};
 
 $('startGame').onclick=()=>startGame('full');$('practiceGame').onclick=()=>startGame('practice');
-$('reset').onclick=()=>{if(inSeason){if(g.stage==='live')return;saveActive();showHub()}else openBuilder()};$('controls').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.book!==undefined)return chooseBook(b.dataset.book);if(b.dataset.bookchoice!==undefined)return bookChoice(+b.dataset.bookchoice);if(b.dataset.def!==undefined)return defensiveCall(+b.dataset.def);if(b.dataset.kick!==undefined)return specialKick(b.dataset.kick);if(b.dataset.run!==undefined)return run(+b.dataset.run);if(b.dataset.pass!==undefined)return pass(+b.dataset.pass);let a=b.dataset.act;if(a==='new'&&g.stage==='result')return showFinal();if(a==='next'&&g.stage==='result')return next();if(a==='bookrun'||a==='bookpass')return bookMenu(a==='bookrun'?'run':'pass');if(a==='booksnap')return bookSnap();if(a==='snap')return defensiveSnap();if(a==='defback'&&g.stage==='defready'){g.stage='call';draw();controls();saveActive();return}if(['run','pass','call'].includes(a)&&g.stage!=='live'&&g.side==='off'){g.stage=a;g.book=null;g.bookChoice=null;arrange();draw();controls();saveActive()}});bootSeason();
+$('reset').onclick=()=>{if(inSeason){if(g.stage==='live')return;saveActive();showHub()}else openBuilder()};$('controls').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.book!==undefined)return chooseBook(b.dataset.book);if(b.dataset.bookchoice!==undefined)return bookChoice(+b.dataset.bookchoice);if(b.dataset.def!==undefined)return defensiveCall(+b.dataset.def);if(b.dataset.kick!==undefined)return specialKick(b.dataset.kick);if(b.dataset.simplechoice!==undefined)return chooseSimple(+b.dataset.simplechoice);let a=b.dataset.act;if(a==='new'&&g.stage==='result')return showFinal();if(a==='next'&&g.stage==='result')return next();if(a==='bookrun'||a==='bookpass')return bookMenu(a==='bookrun'?'run':'pass');if(a==='booksnap')return bookSnap();if(a==='simplesnap')return simpleSnap();if(a==='snap')return defensiveSnap();if(a==='defback'&&g.stage==='defready'){g.stage='call';draw();controls();saveActive();return}if(['run','pass','call'].includes(a)&&g.stage!=='live'&&g.side==='off'){g.stage=a;g.book=null;g.bookChoice=null;g.simpleChoice=null;arrange();draw();controls();saveActive()}});bootSeason();
 </script></body></html>

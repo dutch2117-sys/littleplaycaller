@@ -40,7 +40,20 @@
 .book-entry{min-height:38px!important;padding:7px!important;background:#30445a;font-size:13px}.book-options{display:flex;gap:5px;margin:4px 0}.book-options button{flex:1;min-height:40px;padding:5px;font-size:12px;background:#30445a}.book-options button[aria-pressed=true]{background:#2862c4;outline:2px solid #ffe36b;outline-offset:-2px}
 .book-actions{display:flex;gap:5px;margin-top:5px}.book-actions button{flex:1;min-height:44px;padding:7px;font-size:13px}.book-actions button:first-child{flex:2}
 @media(max-width:600px) and (orientation:portrait){.book-grid button{min-height:40px}.book-toggle button{min-height:34px}.book-options button{min-height:39px}.book-entry{min-height:36px!important}.book-actions button{min-height:42px}}
-.book-actions button:disabled{opacity:.45;cursor:default}</style></head><body><section id="builder"><h1 id="builderTitle">BUILD YOUR TEAM</h1><p id="builderIntro">Pick two colors for your football team!</p><div class="preview"><svg id="previewHelmet" viewBox="0 0 160 120" role="img" aria-label="Your football helmet" style="width:132px;height:99px;flex-shrink:0"><path id="helmetShell" d="M119 47C116 23 96 9 68 9C36 9 14 30 14 61C14 83 28 101 49 106L77 106Q87 106 89 96L94 76Q96 68 105 65L120 61Z" fill="#30445a" stroke="#101820" stroke-width="3" stroke-linejoin="round"/><path id="helmetStripe" d="M69 10Q100 15 110 43L118 47Q114 19 85 11Z" fill="#ffffff55"/><path d="M25 51Q31 23 60 19" fill="none" stroke="#ffffff" stroke-opacity=".24" stroke-width="4" stroke-linecap="round"/><circle cx="75" cy="79" r="9" fill="#101820" stroke="#ffffff55" stroke-width="2"/><path d="M94 71L132 70Q145 70 145 80L140 98Q138 105 129 105H92M99 87H143M123 71L119 105" fill="none" stroke="#101820" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path id="helmetMask" d="M94 71L132 70Q145 70 145 80L140 98Q138 105 129 105H92M99 87H143M123 71L119 105" fill="none" stroke="#ffffff55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="71" r="3" fill="#d9dfe5"/></svg><strong>Your team</strong></div><div class="pickrow"><button id="mainPick" aria-pressed="true">1. Main color</button><button id="secondPick" aria-pressed="false">2. Second color</button></div><p id="pickHint">Choose your main color.</p><div id="palette"></div><button id="seasonStart" disabled>START NEW DYNASTY →</button><button id="resumeSeason" class="secondary" hidden>Manage dynasties</button><button id="startGame" disabled>PLAY FULL GAME →</button><button id="practiceGame" class="secondary" disabled>Practice offense</button><button id="saveColors" hidden>Save team colors →</button><button id="cancelColors" class="secondary" hidden>Cancel</button><button id="cancelDynasty" class="secondary" hidden>Back to dynasties</button></section><section id="dynastyHub" hidden aria-label="Manage dynasties"></section><section id="seasonHub" hidden aria-label="Season dashboard"></section><main id="game" hidden><header><div><h1>LITTLE PLAYCALLER</h1><small>VERSION 8.1 · SMART DEFENSE</small><small id="seasonTag" hidden></small></div><button id="reset">New team</button></header><section class="board"><div id="match" class="match" hidden><div><span id="matchOwn" class="teamdot"></span> YOU <b id="matchScore">0</b></div><div class="gameclock"><b id="quarter">Q1</b><strong id="clock">15:00</strong><small id="possession">YOUR OFFENSE</small></div><div><span id="matchOpp" class="teamdot"></span> OPP <b id="oppScore">0</b></div></div><div class="stats"><div id="practiceScore"><small>SCORE</small><b id="score">0</b></div><div><small>DOWN & DISTANCE</small><b id="down">1st & 10</b></div><div><small>BALL ON</small><b id="pos">OWN 20</b></div></div><div class="track"><div id="progress"></div></div><div class="labels"><small id="trackStart">OWN GOAL</small><small id="trackEnd">TOUCHDOWN</small></div></section><canvas id="field" width="640" height="680" aria-label="Football field"></canvas><div class="legend"><span id="ownDot" class="teamdot"></span> Your team &nbsp; <span id="oppDot" class="teamdot"></span> Opponent &nbsp; 🏈 Ball · <span style="color:#ffe36b">━ First down</span></div><section class="controls" id="controls"></section><div class="footer"><div><b id="plays">0</b><small>PLAYS</small></div><div><b id="yards">0</b><small>TOTAL YARDS</small></div><div><b id="td">0</b><small>TOUCHDOWNS</small></div></div></main><div id="eventOverlay" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="eventTitle" hidden><div id="eventPanel" class="event-panel"></div></div><script>
+.book-actions button:disabled{opacity:.45;cursor:default}
+#game[data-playcards="true"] #controls{position:fixed;inset:0;z-index:20;overflow:auto;background:#101d2d;padding:max(12px,env(safe-area-inset-top)) 12px max(15px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;gap:7px}
+#game[data-playcards="true"] #controls>*{width:100%;max-width:550px;margin-left:auto;margin-right:auto;flex-shrink:0}
+#game[data-playcards="true"] .book-toggle button{min-height:44px}
+.book-grid.diagram-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.book-grid .diagram-card{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:6px;background:#233b52;border:1px solid #5b7c95;border-radius:12px;min-width:0;text-align:center}
+.diagram-card svg{width:100%;height:clamp(74px,17dvh,140px);display:block;border-radius:7px;background:#286f45}
+.diagram-card strong{font-size:14px;line-height:1.1}.diagram-card small{margin:0;font-size:11px;line-height:1.1;color:#c4d8e8}
+.diagram-card:active,.diagram-card:focus-visible{background:#2862c4;outline:2px solid #ffe36b}
+.identity-input{display:flex;flex-direction:column;gap:5px;text-align:left;font-size:13px;font-weight:800}
+.identity-input input{width:100%;padding:12px;border:1px solid #59758f;border-radius:9px;background:#081321;color:white;font:inherit;min-height:44px}
+#presetPanel{background:#081321;border-radius:12px;padding:10px}#presetPanel summary{font-weight:800;cursor:pointer;padding:7px}#presetGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}
+.preset-card{background:#23364b;min-height:56px;font-size:10px;padding:4px 2px;border:2px solid transparent;overflow-wrap:anywhere}.preset-card[aria-pressed=true]{border-color:#ffe36b}.preset-card svg{width:100%;max-height:46px;display:block}.match .team-name{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+</style></head><body><section id="builder"><h1 id="builderTitle">BUILD YOUR TEAM</h1><p id="builderIntro">Pick two colors for your football team!</p><div class="preview"><svg id="previewHelmet" viewBox="0 0 160 120" role="img" aria-label="Your football helmet" style="width:132px;height:99px;flex-shrink:0"><path id="helmetShell" d="M119 47C116 23 96 9 68 9C36 9 14 30 14 61C14 83 28 101 49 106L77 106Q87 106 89 96L94 76Q96 68 105 65L120 61Z" fill="#30445a" stroke="#101820" stroke-width="3" stroke-linejoin="round"/><path id="helmetStripe" d="M69 10Q100 15 110 43L118 47Q114 19 85 11Z" fill="#ffffff55"/><path d="M25 51Q31 23 60 19" fill="none" stroke="#ffffff" stroke-opacity=".24" stroke-width="4" stroke-linecap="round"/><circle cx="75" cy="79" r="9" fill="#101820" stroke="#ffffff55" stroke-width="2"/><path d="M94 71L132 70Q145 70 145 80L140 98Q138 105 129 105H92M99 87H143M123 71L119 105" fill="none" stroke="#101820" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path id="helmetMask" d="M94 71L132 70Q145 70 145 80L140 98Q138 105 129 105H92M99 87H143M123 71L119 105" fill="none" stroke="#ffffff55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="71" r="3" fill="#d9dfe5"/></svg><strong id="previewName">Your team</strong></div><label class="identity-input">Team name<input id="teamNameInput" maxlength="24" placeholder="Your team" autocomplete="off"></label><details id="presetPanel"><summary>Choose a team color preset (32)</summary><div id="presetGrid"></div></details><div class="pickrow"><button id="mainPick" aria-pressed="true">1. Main color</button><button id="secondPick" aria-pressed="false">2. Second color</button></div><p id="pickHint">Choose your main color.</p><div id="palette"></div><button id="seasonStart" disabled>START NEW DYNASTY →</button><button id="resumeSeason" class="secondary" hidden>Manage dynasties</button><button id="startGame" disabled>PLAY FULL GAME →</button><button id="practiceGame" class="secondary" disabled>Practice offense</button><button id="saveColors" hidden>Save team identity →</button><button id="cancelColors" class="secondary" hidden>Cancel</button><button id="cancelDynasty" class="secondary" hidden>Back to dynasties</button></section><section id="dynastyHub" hidden aria-label="Manage dynasties"></section><section id="seasonHub" hidden aria-label="Season dashboard"></section><main id="game" hidden><header><div><h1>LITTLE PLAYCALLER</h1><small>VERSION 8.3 · PLAYBOOK & TEAMS</small><small id="seasonTag" hidden></small></div><button id="reset">New team</button></header><section class="board"><div id="match" class="match" hidden><div><span id="matchOwn" class="teamdot"></span> <span class="team-name" id="ownName">YOU</span> <b id="matchScore">0</b></div><div class="gameclock"><b id="quarter">Q1</b><strong id="clock">15:00</strong><small id="possession">YOUR OFFENSE</small></div><div><span id="matchOpp" class="teamdot"></span> <span class="team-name" id="oppName">OPP</span> <b id="oppScore">0</b></div></div><div class="stats"><div id="practiceScore"><small>SCORE</small><b id="score">0</b></div><div><small>DOWN & DISTANCE</small><b id="down">1st & 10</b></div><div><small>BALL ON</small><b id="pos">OWN 20</b></div></div><div class="track"><div id="progress"></div></div><div class="labels"><small id="trackStart">OWN GOAL</small><small id="trackEnd">TOUCHDOWN</small></div></section><canvas id="field" width="640" height="680" aria-label="Football field"></canvas><div class="legend"><span id="ownDot" class="teamdot"></span> Your team &nbsp; <span id="oppDot" class="teamdot"></span> Opponent &nbsp; 🏈 Ball · <span style="color:#ffe36b">━ First down</span></div><section class="controls" id="controls"></section><div class="footer"><div><b id="plays">0</b><small>PLAYS</small></div><div><b id="yards">0</b><small>TOTAL YARDS</small></div><div><b id="td">0</b><small>TOUCHDOWNS</small></div></div></main><div id="eventOverlay" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="eventTitle" hidden><div id="eventPanel" class="event-panel"></div></div><script>
 'use strict';const $=id=>document.getElementById(id),c=$('field').getContext('2d');c.scale(2,2);
 // Approved coaching-console coordinates. Keep index order consistent across formations.
 const FORMATIONS={"runOff":[["LT",104,184],["LG",132,184],["C",160,184],["RG",188,184],["RT",216,184],["X",25,184],["Z",295,198],["TE",244,184],["FB",195,247],["QB",160,207],["RB",160,290]],"runDef":[["DE",91,156],["DT",126,156],["NT",160,156],["DT",194,156],["DE",229,156],["LB",96,115],["MLB",160,115],["LB",224,115],["CB",25,136],["CB",295,136],["S",160,52]],"passOff":[["LT",104,184],["LG",132,184],["C",160,184],["RG",188,184],["RT",216,184],["X",25,184],["Z",301,208],["SL",66,204],["TE",266,182],["QB",160,240],["RB",203,240]],"passDef":[["DE",107,154],["DT",160,152],["DT",211,149],["DE",271,133],["LB",124,113],["LB",196,113],["NB",56,135],["CB",31,89],["CB",294,86],["SS",100,47],["FS",220,47]],"balancedDef":[["DE",89,156],["DT",137,156],["DT",183,156],["DE",231,156],["OLB",86,110],["MLB",160,110],["OLB",234,110],["CB",30,139],["CB",296,140],["SS",112,54],["FS",208,54]]};
@@ -88,7 +101,7 @@ function arrange(){
 }
 function prepare(){
  g.front=rand(0,2);g.cover=rand(0,2);g.stance=1;g.look=rand(0,2);g.shade=0;if(g.side==='off')prepareSmartDefense();
- g.stage='call';g.last=null;g.book=null;g.bookChoice=null;g.simpleChoice=null;g.offSet=g.side==='def'?(g.look===2?'passOff':g.look===0?'runOff':rand(0,1)?'passOff':'runOff'):'runOff';arrange();
+ g.stage='call';g.last=null;g.book=null;g.bookChoice=null;g.simpleChoice=null;g.offSet=g.side==='def'?(g.look===2?'passOff':g.look===0?'runOff':rand(0,1)?'passOff':'runOff'):'runOff';if(g.side==='off'&&g.useBook){g.stage=g.bookTab==='pass'?'bookpass':'bookrun';g.offSet=g.bookTab==='pass'?'passOff':'runOff'}arrange();
 }
 // Learn only from snapped offensive plays, never from browsing diagrams.
 function recentCalls(){return Array.isArray(g.recentCalls)?g.recentCalls:[]}
@@ -133,7 +146,13 @@ function defHint(){return g.offSet==='runOff'?'Fullback and deep RB · Run likel
 function kickType(){return g.pos>=65?'fg':'punt'}
 function opponentKicks(){return g.mode==='full'&&g.side==='def'&&g.down===4&&((g.pos<65&&g.target-g.pos>2)||(g.pos>=65&&g.pos<95&&g.target-g.pos>2))}
 
-function path(p,t){let a=dist(p[0],p[1]),b=dist(p[1],p[2]),v=clamp(t)*(a+b);return v<a?mix(p[0],p[1],v/a):mix(p[1],p[2],(v-a)/b)}
+function pathLength(p){return p.slice(1).reduce((sum,v,i)=>sum+dist(p[i],v),0)}
+function path(p,t){
+ if(!p.length)return [0,0];if(p.length===1||t<=0)return p[0].slice();if(t>=1)return p.at(-1).slice();
+ let v=clamp(t)*pathLength(p);
+ for(let i=1;i<p.length;i++){const len=dist(p[i-1],p[i]);if(len===0)continue;if(v<=len)return mix(p[i-1],p[i],v/len);v-=len}
+ return p.at(-1).slice();
+}
 function line(p,color,w=1,dash=[]){if(p.length<2)return;c.beginPath();c.moveTo(...p[0]);p.slice(1).forEach(x=>c.lineTo(...x));c.strokeStyle=color;c.lineWidth=w;c.lineCap='round';c.setLineDash(dash);c.stroke();c.setLineDash([])}function text(s,x,y,size=10,color='#fff'){c.fillStyle=color;c.font='bold '+size+'px system-ui';c.textAlign='center';c.fillText(s,x,y)}function dot(p,red,carry,number){const colors=red?defenseColors():offenseColors();c.beginPath();c.arc(...p,9.5,0,Math.PI*2);c.fillStyle=colors[0];c.fill();c.strokeStyle=colors[1];c.lineWidth=3;c.stroke();c.beginPath();c.arc(...p,11.5,0,Math.PI*2);c.strokeStyle=carry?'#ffe18a':(red===(g.side==='def'))?'#ffffff':'#171717';c.lineWidth=carry?2.5:1;c.stroke();if(number!==undefined){c.save();c.font='900 10px system-ui, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle=jerseyInk(colors[0]);c.fillText(String(number),p[0],p[1]+.5,15);c.restore()}}function ball(p){c.save();c.translate(...p);c.rotate(-.65);c.beginPath();c.ellipse(0,0,6.7,3.9,0,0,Math.PI*2);c.fillStyle='#a66030';c.fill();c.strokeStyle='#fff2da';c.lineWidth=1.2;c.stroke();line([[-3,0],[3,0]],'#fff2da');c.restore()}
 const LOS=170,YARD=5.5;
 function draw(o=O,d=defense(),opt={}){
@@ -154,6 +173,9 @@ function draw(o=O,d=defense(),opt={}){
   c.fillRect(3+col*31.4,yAt(110-row*5),31.4+.5,5*YARD+.5);
   c.fillStyle=defenseColors()[(row+col)%2];
   c.fillRect(3+col*31.4,yAt(-row*5),31.4+.5,5*YARD+.5);
+ }
+ for(const [yard,pair,name] of [[105,offenseColors(),g.side==='def'?opponentName:teamName],[-5,defenseColors(),g.side==='def'?teamName:opponentName]]){
+  const y=yAt(yard);if(y>0&&y<340){c.save();c.fillStyle='#071321cc';c.fillRect(35,y-9,250,18);c.textAlign='center';c.font='900 13px system-ui';c.fillStyle='#ffffff';c.fillText(name.toUpperCase(),160,y+4,240);c.restore()}
  }
  for(let yard=0;yard<=100;yard++){
   let y=yAt(yard);if(y<15||y>325)continue;
@@ -190,11 +212,12 @@ function draw(o=O,d=defense(),opt={}){
  if(['call','run','pass','defready'].includes(g.stage)){text('QB',O[9][0],O[9][1]+18,8);text('RB',O[10][0],Math.min(308,O[10][1]+18),8);if(g.offSet==='runOff')text('FB',O[8][0],Math.min(308,O[8][1]+18),8)}
  c.restore();
  c.fillStyle='#163f2a';c.fillRect(4,4,312,19);c.fillRect(4,317,312,19);
- text(g.side==='def'?'YOUR DEFENSE':'OPPONENT DEFENSE',160,17);text(g.side==='def'?'OPPONENT OFFENSE':'YOUR OFFENSE',160,330);
+ text((g.side==='def'?teamName:opponentName).toUpperCase()+' DEFENSE',160,17,9);text((g.side==='def'?opponentName:teamName).toUpperCase()+' OFFENSE',160,330,9);
  if(opt.message){c.fillStyle='#10271edd';c.fillRect(74,292,172,19);text(opt.message,160,305,12,'#ffe18a')}
 }
 function board(){
  const full=g.mode==='full',def=g.side==='def';
+ $('ownName').textContent=teamName;$('oppName').textContent=opponentName;
  $('match').hidden=!full;$('practiceScore').hidden=full;
  $('score').textContent=g.score;$('matchScore').textContent=g.score;$('oppScore').textContent=g.oppScore;
  $('quarter').textContent='Q'+g.quarter;$('clock').textContent=Math.max(0,g.quarter*15-g.plays)+':00';
@@ -206,7 +229,7 @@ function board(){
  $('plays').textContent=full?g.plays+'/60':g.plays;$('yards').textContent=g.yards;$('td').textContent=g.td;
 }
 function controls(){
- let e=$('controls'),full=g.mode==='full',def=g.side==='def';
+ let e=$('controls'),full=g.mode==='full',def=g.side==='def';$('game').setAttribute('data-playcards',String(!def&&['bookrun','bookpass'].includes(g.stage)));
  if(g.stage==='call'){
  if(def){
  if(opponentKicks())e.innerHTML='<h2>Opponent '+(kickType()==='fg'?'field goal':'punt')+'</h2><p>Fourth down. Get ready for the kick.</p><button class="wide" data-kick="'+kickType()+'">'+(kickType()==='fg'?'Defend the field goal':'Receive the punt')+'</button>';
@@ -358,22 +381,48 @@ const PLAYBOOK={
  flood:{name:'Flood',type:'pass',desc:'Three levels to right',hint:'Stretch the right-side coverage at three depths.',choices:['TE · Flat','Slot · Out','Z · Corner'],defaultChoice:1,fit:[2,1,1]},
  verticals:{name:'Four Verticals',type:'pass',desc:'Four deep routes',hint:'Find space between the deep defenders.',choices:['X · Go','Slot · Seam','TE · Seam','Z · Go'],defaultChoice:1,fit:[2,1,0]}
 };
+const BOOK_CARDS={
+ run:[['inside',0,'Inside Zone','Left'],['inside',1,'Inside Zone','Middle'],['outside',1,'Outside Zone','Right'],['power',0,'Power','Left'],['power',1,'Power','Right'],['counter',1,'Counter','Right']],
+ pass:[['slants',0,'Slants','X receiver'],['slants',1,'Slants','Slot'],['flood',0,'Flood','TE flat'],['flood',2,'Flood','Z corner'],['verticals',0,'Four Verticals','Outside go'],['verticals',1,'Four Verticals','Inside seam']]
+};
+function bookPreviewPaths(key,choice){
+ const p=PLAYBOOK[key];
+ if(p.type==='run'){
+  const plan=bookRunPlan(key,choice),paths=[{p:[O[10],...plan.steps,[plan.x,LOS-37]],color:'#ffe36b',width:3}];
+  if(plan.pullPath)paths.push({p:plan.pullPath,color:'#a5e7ff',width:2},{p:plan.fbPath,color:'#c8e1ca',width:2});
+  else [0,1,2,3,4].forEach(i=>paths.push({p:[O[i],[O[i][0]+(key==='outside'?plan.side*23:plan.side*9),LOS-16]],color:'#a5e7ff',width:1.5}));
+  return paths;
+ }
+ return bookRoutes(key).map((r,i)=>({p:r.p,color:i===choice?'#ffe36b':'#ffffff88',width:i===choice?3:1.5}));
+}
+function cardArrow({p,color,width}){
+ const a=p[p.length-2],b=p[p.length-1],angle=Math.atan2(b[1]-a[1],b[0]-a[0]),arrow=[[b[0]-9*Math.cos(angle-.55),b[1]-9*Math.sin(angle-.55)],b,[b[0]-9*Math.cos(angle+.55),b[1]-9*Math.sin(angle+.55)]];
+ const ps=v=>v.map(w=>w.join(',')).join(' ');
+ return [p,arrow].map(v=>'<polyline points="'+ps(v)+'" fill="none" stroke="'+color+'" stroke-width="'+(width+1)+'" stroke-linecap="round" stroke-linejoin="round"/>').join('');
+}
+function bookCard([key,choice,label,sub]){
+ const p=PLAYBOOK[key],view=p.type==='run'?'0 115 320 190':'0 24 320 245',jerseys=JERSEYS[p.type==='run'?'runOff':'passOff'];
+ const lines=[50,90,130,210,250,290].map(y=>'<path d="M4 '+y+'H316" stroke="#ffffff32" stroke-width="1.5"/>').join('');
+ const paths=bookPreviewPaths(key,choice).map(cardArrow).join('');
+ const players=O.map((v,i)=>'<circle cx="'+v[0]+'" cy="'+v[1]+'" r="8" fill="'+team[0]+'" stroke="'+team[1]+'" stroke-width="2"/><text x="'+v[0]+'" y="'+(v[1]+3)+'" text-anchor="middle" font-size="8" font-weight="900" fill="'+jerseyInk(team[0])+'">'+jerseys[i]+'</text>').join('');
+ return '<button class="diagram-card" data-book="'+key+'" data-target="'+choice+'" aria-label="'+label+' — '+sub+'"><svg viewBox="'+view+'" aria-hidden="true"><rect width="320" height="340" fill="#286f45"/>'+lines+'<path d="M4 170H316" stroke="#8ed7ff" stroke-width="2" stroke-dasharray="6 4"/>'+paths+players+'</svg><strong>'+label+'</strong><small>'+sub+'</small></button>';
+}
 function bookControls(){
  if(g.stage==='bookrun'||g.stage==='bookpass'){
   const type=g.stage==='bookrun'?'run':'pass';
-  return '<h2>Expanded playbook</h2><div class="book-toggle"><button data-act="bookrun" aria-pressed="'+(type==='run')+'">RUN CONCEPTS</button><button data-act="bookpass" aria-pressed="'+(type==='pass')+'">PASS CONCEPTS</button></div><div class="book-grid">'+Object.entries(PLAYBOOK).filter(([k,p])=>p.type===type).map(([k,p])=>'<button data-book="'+k+'">'+p.name+'<small>'+p.desc+'</small></button>').join('')+'</div><button class="wide secondary book-entry" data-act="call">Back to simple plays</button>';
+  return '<h2>Choose your play</h2><p class="hint">'+defenseRead()+' · '+['','1st','2nd','3rd','4th'][g.down]+' &amp; '+(g.target===100?'Goal':g.target-g.pos)+'</p><div class="book-toggle"><button data-act="bookrun" aria-pressed="'+(type==='run')+'">RUN CONCEPTS</button><button data-act="bookpass" aria-pressed="'+(type==='pass')+'">PASS CONCEPTS</button></div><div class="book-grid diagram-grid">'+BOOK_CARDS[type].map(bookCard).join('')+'</div><button class="wide secondary book-entry" data-act="call">Back to simple plays</button>';
  }
  const p=PLAYBOOK[g.book];if(!p)return '<button data-act="bookrun" class="wide">Playbook</button>';
  return '<h2>'+p.name+'</h2><p>'+defenseRead()+' · '+p.hint+'</p><div class="book-options">'+p.choices.map((v,i)=>'<button data-bookchoice="'+i+'" aria-pressed="'+(i===g.bookChoice)+'">'+v+'</button>').join('')+'</div><div class="book-actions"><button data-act="booksnap">SNAP BALL →</button><button data-act="'+(p.type==='run'?'bookrun':'bookpass')+'" class="secondary">Back</button></div>';
 }
 function bookMenu(type){
  if(g.side!=='off'||!['call','run','pass','bookrun','bookpass','bookready'].includes(g.stage))return;
- g.book=null;g.bookChoice=null;g.stage=type==='pass'?'bookpass':'bookrun';g.offSet=type==='pass'?'passOff':'runOff';arrange();draw();controls();saveActive();
+ g.book=null;g.bookChoice=null;g.stage=type==='pass'?'bookpass':'bookrun';g.bookTab=type;g.useBook=true;g.offSet=type==='pass'?'passOff':'runOff';arrange();draw();controls();saveActive();
 }
-function chooseBook(key){
+function chooseBook(key,target){
  if(g.side!=='off'||!['bookrun','bookpass'].includes(g.stage)||!Object.prototype.hasOwnProperty.call(PLAYBOOK,key))return;
  const p=PLAYBOOK[key];if(g.stage!=='book'+p.type)return;
- g.book=key;g.bookChoice=p.defaultChoice;g.stage='bookready';g.offSet=p.type==='run'?'runOff':'passOff';arrange();draw();controls();saveActive();
+ g.book=key;g.bookChoice=Number.isInteger(target)&&target>=0&&target<p.choices.length?target:p.defaultChoice;g.useBook=true;g.bookTab=p.type;g.stage='bookready';g.offSet=p.type==='run'?'runOff':'passOff';arrange();draw();controls();saveActive();
 }
 function bookChoice(i){const p=PLAYBOOK[g.book];if(g.stage!=='bookready'||!p||!Number.isInteger(i)||i<0||i>=p.choices.length)return;g.bookChoice=i;draw();controls();saveActive()}
 function bookRunPlan(key,choice){
@@ -402,14 +451,7 @@ function bookArrow(p,color,width=2){
  line(p,color,width);let a=p[p.length-2],b=p[p.length-1],angle=Math.atan2(b[1]-a[1],b[0]-a[0]);
  line([[b[0]-8*Math.cos(angle-.55),b[1]-8*Math.sin(angle-.55)],b,[b[0]-8*Math.cos(angle+.55),b[1]-8*Math.sin(angle+.55)]],color,width);
 }
-function drawBookPreview(){
- const p=PLAYBOOK[g.book];if(!p)return;
- if(p.type==='run'){
-  const plan=bookRunPlan(g.book,g.bookChoice);bookArrow([O[10],...plan.steps,[plan.x,LOS-37]],'#ffe36b',3);
-  if(plan.pullPath){bookArrow(plan.pullPath,'#a5e7ff');bookArrow(plan.fbPath,'#c8e1ca')}
-  else [0,1,2,3,4].forEach(i=>bookArrow([O[i],[O[i][0]+(g.book==='outside'?plan.side*23:plan.side*9),LOS-16]],'#a5e7ff',1.5));
- }else bookRoutes(g.book).forEach((r,i)=>bookArrow(r.p,i===g.bookChoice?'#ffe36b':'#ffffff88',i===g.bookChoice?3:1.5));
-}
+function drawBookPreview(){if(PLAYBOOK[g.book])bookPreviewPaths(g.book,g.bookChoice).forEach(({p,color,width})=>bookArrow(p,color,width))}
 const BOOK_RUN_WEIGHTS=[[15,13,35,23,5,6,2,1],[7,7,21,39,8,12,4,2],[3,4,12,24,10,32,10,5]];
 function bookRunGrade(p,plan,d){
  const load=x=>d.reduce((sum,v)=>sum+Math.exp(-(((v[0]-x)/44)**2))*(v[1]>140?1.6:v[1]>95?.85:.18),0);
@@ -432,19 +474,19 @@ function playBookRun(key,choice){
   }
  }
  const lastStep=[plan.x,Math.max(LOS+10,end[1]+(gain<0?8:0))];
- const steps=[O[10],...plan.steps.slice(0,-1),lastStep];
+ const steps=[O[10],...plan.steps.slice(0,-1),lastStep,end],handoffIndex=key==='counter'?2:1,handoffPoint=steps[handoffIndex],handoffFraction=pathLength(steps.slice(0,handoffIndex+1))/pathLength(steps);
  animate(2300+(gain>=15?400:0),t=>{
   let o=O.map(v=>v.slice()),d=d0.map(v=>v.slice());
-  let rb=t<.55?path(steps,t/.55):mix(lastStep,end,ease((t-.55)/.45));o[10]=rb;
-  o[9]=mix(O[9],[O[9][0],O[9][1]+10],ease(t/.4));
+  const progress=ease(t),rb=path(steps,progress);o[10]=rb;
+  o[9]=mix(O[9],handoffPoint,ease(progress/Math.max(.01,handoffFraction)));
   moveBlocks(o,d,d0,pairs,t,gain<0?-3:4+q*2);
   // Zone steps are lateral before contact; gap schemes use explicit pull and lead paths.
   if(key==='inside'||key==='outside')pairs.filter(v=>v.i<5).forEach(({i})=>{if(t<.25){const first=[O[i][0]+plan.side*(key==='outside'?17:8),O[i][1]-5];o[i]=t<.12?mix(O[i],first,ease(t/.12)):mix(first,o[i],ease((t-.12)/.13))}});
-  leaders.forEach(({i,j,route})=>{o[i]=path(route,t/.58);if(j!==undefined){const a=route.at(-1);d[j]=mix(d0[j],[a[0],a[1]-15],ease((t-.3)/.55))}});
+  leaders.forEach(({i,j,route})=>{o[i]=path(route,ease(t/.58));if(j!==undefined){const a=route.at(-1);d[j]=mix(d0[j],[a[0],a[1]-15],ease((t-.3)/.55))}});
   [5,6,7,8].filter(i=>!special.includes(i)&&!pairs.some(v=>v.i===i)).forEach(i=>o[i]=[O[i][0],O[i][1]-38*ease(t)]);
   d0.forEach((v,j)=>{if(used.has(j)&&!tack.includes(j))return;const k=tack.indexOf(j);d[j]=mix(v,k>=0?[rb[0]+(k?-16:16),rb[1]+5]:[plan.x+(v[0]<plan.x?-30:30),end[1]+28],ease((t-.14)/.86)*(k>=0?1:.6))});
   trail.push(rb);const advance=gain>0?Math.min(gain,Math.max(0,(LOS-rb[1])/YARD)):gain<0?gain*ease((t-.55)/.45):0;
-  draw(o,d,{advance,trail,carrier:t<.22?9:10,ball:t<.09?mix(O[2],o[9],ease(t/.09)):undefined,message:t>.97?(g.pos+gain===100?'TOUCHDOWN!':g.pos+gain===0?'SAFETY!':gain<0?'TACKLED FOR LOSS!':gain===0?'NO GAIN!':'TACKLED!'):''});
+  draw(o,d,{advance,trail,carrier:progress<handoffFraction?9:10,ball:t<.09?mix(O[2],o[9],ease(t/.09)):undefined,message:t>.97?(g.pos+gain===100?'TOUCHDOWN!':g.pos+gain===0?'SAFETY!':gain<0?'TACKLED FOR LOSS!':gain===0?'NO GAIN!':'TACKLED!'):''});
  },()=>finish('run',gain,q,true));
 }
 function bookPassGrade(p,r,d){
@@ -543,29 +585,41 @@ function pass(i,override,takeaway=null){
 }
 
 const palette=[['Aqua','#008E97'],['Orange','#FC4C02'],['Purple','#4F2683'],['Gold','#FFB81C'],['Royal blue','#003594'],['Red','#C8102E'],['Navy','#002244'],['Green','#203731'],['Black','#101820'],['Silver','#A5ACAF'],['White','#FFFFFF'],['Sky blue','#0085CA'],['Powder blue','#69B3E7'],['Burgundy','#773141'],['Brown','#311D00'],['Teal','#006778'],['Bright green','#69BE28'],['Old gold','#B3995D'],['Cardinal','#97233F'],['Deep purple','#241773']];
-let team=[null,null],opponent=['#C8102E','#FFFFFF'],slot=0;
+const TEAM_PRESETS=[
+ ['Arizona','#97233F','#000000'],['Atlanta','#A71930','#000000'],['Baltimore','#241773','#9E7C0C'],['Buffalo','#00338D','#C60C30'],['Carolina','#0085CA','#101820'],['Chicago','#0B162A','#C83803'],['Cincinnati','#FB4F14','#000000'],['Cleveland','#311D00','#FF3C00'],['Dallas','#003594','#869397'],['Denver','#FB4F14','#002244'],['Detroit','#0076B6','#B0B7BC'],['Green Bay','#203731','#FFB612'],['Houston','#03202F','#A71930'],['Indianapolis','#002C5F','#FFFFFF'],['Jacksonville','#006778','#D7A22A'],['Kansas City','#E31837','#FFB81C'],['Las Vegas','#000000','#A5ACAF'],['LA Chargers','#0080C6','#FFC20E'],['LA Rams','#003594','#FFA300'],['Miami','#008E97','#FC4C02'],['Minnesota','#4F2683','#FFC62F'],['New England','#002244','#C60C30'],['New Orleans','#D3BC8D','#101820'],['NY Giants','#0B2265','#A71930'],['NY Jets','#125740','#FFFFFF'],['Philadelphia','#004C54','#A5ACAF'],['Pittsburgh','#101820','#FFB612'],['San Francisco','#AA0000','#B3995D'],['Seattle','#002244','#69BE28'],['Tampa Bay','#D50A0A','#34302B'],['Tennessee','#0C2340','#4B92DB'],['Washington','#5A1414','#FFB612']
+];
+let team=[null,null],opponent=['#C8102E','#FFFFFF'],slot=0,teamName='Your team',opponentName='Opponent';
+function safeName(v){return String(v||'').replace(/[^\p{L}\p{N} ._'’-]/gu,'').trim().slice(0,24)||'Your team'}
+function esc(v){return String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function setBuilderName(v){teamName=safeName(v);$('teamNameInput').value=v;$('previewName').textContent=teamName}
+function presetPick(i){const p=TEAM_PRESETS[i];if(!p)return;team=p.slice(1);slot=0;setBuilderName(p[0]);renderBuilder();$('presetPanel').open=false}
+function colorLabel(v){return palette.find(p=>p[1]===v)?.[0]||v||''}
+function drawPresets(){$('presetGrid').innerHTML=TEAM_PRESETS.map((p,i)=>'<button class="preset-card" data-preset="'+i+'" aria-pressed="'+(team[0]===p[1]&&team[1]===p[2])+'">'+helmetArt(p.slice(1))+esc(p[0])+'</button>').join('')}
+$('presetGrid').addEventListener('click',e=>{const b=e.target.closest('[data-preset]');if(b)presetPick(+b.dataset.preset)});
+$('teamNameInput').addEventListener('input',()=>{teamName=safeName($('teamNameInput').value);$('previewName').textContent=teamName});
+
 function paint(el,pair){el.style.background=pair[0]||'#30445a';el.style.borderColor=pair[1]||'#ffffff55'}
 let editingSeasonColors=false;
-function renderBuilder(){$('helmetShell').setAttribute('fill',team[0]||'#30445a');$('helmetStripe').setAttribute('fill',team[1]||'#ffffff55');$('helmetMask').setAttribute('stroke',team[1]||'#a5acaf');$('mainPick').setAttribute('aria-pressed',slot===0);$('secondPick').setAttribute('aria-pressed',slot===1);$('mainPick').textContent='1. '+(palette.find(p=>p[1]===team[0])?.[0]||'Main color');$('secondPick').textContent='2. '+(palette.find(p=>p[1]===team[1])?.[0]||'Second color');$('pickHint').textContent=slot===0?'Choose your main color.':'Choose a different second color.';$('palette').innerHTML=palette.map(([n,v])=>'<button class="swatch" data-color="'+v+'" aria-pressed="'+(team[slot]===v)+'" aria-label="'+n+'"><i style="background:'+v+'"></i>'+n+'</button>').join('');$('saveColors').disabled=$('seasonStart').disabled=$('practiceGame').disabled=$('startGame').disabled=!team[0]||!team[1]||team[0]===team[1]}
+function renderBuilder(){drawPresets();$('helmetShell').setAttribute('fill',team[0]||'#30445a');$('helmetStripe').setAttribute('fill',team[1]||'#ffffff55');$('helmetMask').setAttribute('stroke',team[1]||'#a5acaf');$('mainPick').setAttribute('aria-pressed',slot===0);$('secondPick').setAttribute('aria-pressed',slot===1);$('mainPick').textContent='1. '+(colorLabel(team[0])||'Main color');$('secondPick').textContent='2. '+(colorLabel(team[1])||'Second color');$('pickHint').textContent=slot===0?'Choose your main color.':'Choose a different second color.';$('palette').innerHTML=palette.map(([n,v])=>'<button class="swatch" data-color="'+v+'" aria-pressed="'+(team[slot]===v)+'" aria-label="'+n+'"><i style="background:'+v+'"></i>'+n+'</button>').join('');$('saveColors').disabled=$('seasonStart').disabled=$('practiceGame').disabled=$('startGame').disabled=!team[0]||!team[1]||team[0]===team[1]}
 let creatingDynasty=false;
 function builderMode(edit){
  editingSeasonColors=edit;
- $('builderTitle').textContent=edit?'CHANGE TEAM COLORS':'BUILD YOUR TEAM';
- $('builderIntro').textContent=edit?'Pick your colors for the next game. Your season progress stays the same.':'Pick two colors for your football team!';
+ $('builderTitle').textContent=edit?'CHANGE TEAM IDENTITY':'BUILD YOUR TEAM';
+ $('builderIntro').textContent=edit?'Choose a name and colors. Your season progress stays the same.':'Pick two colors for your football team!';
  $('seasonStart').hidden=edit||(!creatingDynasty&&!!season);$('resumeSeason').hidden=edit||creatingDynasty||!dynasties.length;
  $('startGame').hidden=edit||creatingDynasty;$('practiceGame').hidden=edit||creatingDynasty;$('saveColors').hidden=!edit;$('cancelColors').hidden=!edit;$('cancelDynasty').hidden=!creatingDynasty;
  if(creatingDynasty){$('builderTitle').textContent='NEW DYNASTY';$('builderIntro').textContent='Choose your team colors. Your other dynasties will stay saved.'}
 }
-function openBuilder(){closeOverlay();token++;inSeason=false;creatingDynasty=false;$('dynastyHub').hidden=true;team=[null,null];slot=0;$('game').hidden=true;$('seasonHub').hidden=true;$('builder').hidden=false;builderMode(false);renderBuilder()}
+function openBuilder(){closeOverlay();token++;inSeason=false;creatingDynasty=false;$('dynastyHub').hidden=true;team=[null,null];slot=0;setBuilderName('');$('presetPanel').open=false;$('game').hidden=true;$('seasonHub').hidden=true;$('builder').hidden=false;builderMode(false);renderBuilder()}
 function canChangeColors(){return !!season&&!season.active&&season.phase!=='complete'&&!!nextFixture()}
 function editColors(){
  if(!canChangeColors())return;
- creatingDynasty=false;$('dynastyHub').hidden=true;closeOverlay();token++;inSeason=false;team=season.colors.slice();slot=0;
+ creatingDynasty=false;$('dynastyHub').hidden=true;closeOverlay();token++;inSeason=false;team=season.colors.slice();slot=0;setBuilderName(season.teams[0].name);$('presetPanel').open=false;
  $('game').hidden=true;$('seasonHub').hidden=true;$('builder').hidden=false;builderMode(true);renderBuilder();
 }
 function saveColors(){
  if(!editingSeasonColors||!canChangeColors()||!team[0]||!team[1]||team[0]===team[1])return;
- season.colors=team.slice();season.teams[0].colors=team.slice();
+ season.colors=team.slice();season.teams[0].colors=team.slice();season.teams[0].name=safeName(teamName);
  editingSeasonColors=false;saveSeason();showHub();
 }
 function matchOpponentColors(f){
@@ -573,7 +627,7 @@ function matchOpponentColors(f){
  if(season.active?.id===f.id)return season.active.opponentColors?.slice()||pair;
  // Same primary color? Opponent uses its alternate jersey for this matchup.
  // Do not alter the opponent's permanent league colors or results.
- return pair[0]===season.colors[0]?[pair[1],pair[0]]:pair;
+ return colorDistance(pair[0],season.colors[0])<70?(colorDistance(pair[1],season.colors[0])>=70?[pair[1],pair[0]]:[colorDistance('#FFFFFF',season.colors[0])>colorDistance('#101820',season.colors[0])?'#FFFFFF':'#101820',pair[0]]):pair;
 }
 $('saveColors').onclick=saveColors;
 $('cancelColors').onclick=()=>{if(editingSeasonColors){editingSeasonColors=false;showHub()}};
@@ -607,13 +661,13 @@ function showFinal(){
  if(inSeason&&currentFixture()?.phase!=='regular'&&g.score===g.oppScore){showShootout();return}
  if(inSeason)recordSeasonGame();
  const win=g.score>g.oppScore,tie=g.score===g.oppScore,records=g.seasonRecords,seasonGame=inSeason?currentFixture():null,hasAwards=inSeason&&ensureCareer(season).pending.length>0;
- openOverlay('<div class="event-kicker">FINAL SCORE · '+(seasonGame?fixtureLabel(seasonGame):'4 QUARTERS')+'</div><div class="event-icon" aria-hidden="true">'+(win?'🏆':tie?'🤝':'🏈')+'</div><h2 id="eventTitle">'+(win?'WINNER!':tie?'TIE GAME':'LOSER')+'</h2><div class="matchup"><div>'+helmetArt(team)+'<div class="teamlabel">YOUR TEAM</div><b>'+g.score+'</b>'+recordLabel(records?.team)+'</div><span>–</span><div>'+helmetArt(opponent,true)+'<div class="teamlabel">'+(seasonGame?season.teams[seasonGame.rival].name:'OPPONENT')+'</div><b>'+g.oppScore+'</b>'+recordLabel(records?.opponent)+'</div></div><div class="final-stats">'+g.td+' TD · '+g.interceptions+' INT · '+g.fumbles+' FUM REC</div><p>'+(win?'Great game, coach!':tie?'A close battle!':'Keep practicing. You can win the next one!')+'</p><button id="eventContinue" class="wide">'+(hasAwards?'View new achievements':inSeason?'Season dashboard':'Play again')+' →</button>',win,win?team:tie?['#30445a','#a6bdd4']:opponent);
+ openOverlay('<div class="event-kicker">FINAL SCORE · '+(seasonGame?fixtureLabel(seasonGame):'4 QUARTERS')+'</div><div class="event-icon" aria-hidden="true">'+(win?'🏆':tie?'🤝':'🏈')+'</div><h2 id="eventTitle">'+(win?'WINNER!':tie?'TIE GAME':'LOSER')+'</h2><div class="matchup"><div>'+helmetArt(team)+'<div class="teamlabel">'+esc(teamName)+'</div><b>'+g.score+'</b>'+recordLabel(records?.team)+'</div><span>–</span><div>'+helmetArt(opponent,true)+'<div class="teamlabel">'+esc(opponentName)+'</div><b>'+g.oppScore+'</b>'+recordLabel(records?.opponent)+'</div></div><div class="final-stats">'+g.td+' TD · '+g.interceptions+' INT · '+g.fumbles+' FUM REC</div><p>'+(win?'Great game, coach!':tie?'A close battle!':'Keep practicing. You can win the next one!')+'</p><button id="eventContinue" class="wide">'+(hasAwards?'View new achievements':inSeason?'Season dashboard':'Play again')+' →</button>',win,win?team:tie?['#30445a','#a6bdd4']:opponent);
  $('eventContinue').onclick=hasAwards?showNewAwards:inSeason?leaveFinished:openBuilder;
 }
 
 function colorDistance(a,b){let rgb=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));let x=rgb(a),y=rgb(b);return Math.hypot(...x.map((v,i)=>v-y[i]))}
 $('mainPick').onclick=()=>{slot=0;renderBuilder()};$('secondPick').onclick=()=>{slot=1;renderBuilder()};$('palette').onclick=e=>{let b=e.target.closest('[data-color]');if(!b)return;let v=b.dataset.color;if(team[1-slot]===v){$('pickHint').textContent='Pick a different color for each spot.';return}team[slot]=v;if(slot===0)slot=1;renderBuilder()};
-function startGame(mode){inSeason=false;$('dynastyHub').hidden=true;selectedMode=mode;if(!team[0]||!team[1]||team[0]===team[1])return;let pool=palette.map(p=>p[1]).filter(v=>!team.includes(v));let distinct=pool.filter(v=>colorDistance(v,team[0])>125);let a=(distinct.length?distinct:pool);let main=a[rand(0,a.length-1)];let rest=pool.filter(v=>v!==main);let contrast=rest.filter(v=>colorDistance(v,main)>100);let secondary=contrast.length?contrast:rest;opponent=[main,secondary[rand(0,secondary.length-1)]];paint($('ownDot'),team);paint($('oppDot'),opponent);paint($('matchOwn'),team);paint($('matchOpp'),opponent);$('builder').hidden=true;$('seasonHub').hidden=true;$('game').hidden=false;$('seasonTag').hidden=true;$('reset').textContent='New team';reset()}
+function startGame(mode){inSeason=false;$('dynastyHub').hidden=true;selectedMode=mode;if(!team[0]||!team[1]||team[0]===team[1])return;let options=TEAM_PRESETS.filter(p=>colorDistance(p[1],team[0])>100),p=options[rand(0,options.length-1)]||TEAM_PRESETS[0];opponent=p.slice(1);opponentName=p[0];teamName=safeName(teamName);paint($('ownDot'),team);paint($('oppDot'),opponent);paint($('matchOwn'),team);paint($('matchOpp'),opponent);$('builder').hidden=true;$('seasonHub').hidden=true;$('game').hidden=false;$('seasonTag').hidden=true;$('reset').textContent='New team';reset()}
 
 const SEASON_KEY='littleplaycaller.season.v1',DYNASTY_KEY='littleplaycaller.dynasties.v1';
 let season=null,inSeason=false,storeAvailable=true,dynasties=[],activeDynastyId=null,nextDynastyId=1,deletePending=null;
@@ -653,7 +707,7 @@ function createDynasty(){
 }
 function beginDynasty(){
  closeOverlay();token++;inSeason=false;creatingDynasty=true;editingSeasonColors=false;
- team=[null,null];slot=0;$('dynastyHub').hidden=true;$('seasonHub').hidden=true;$('game').hidden=true;$('builder').hidden=false;builderMode(false);renderBuilder();
+ team=[null,null];slot=0;setBuilderName('');$('presetPanel').open=false;$('dynastyHub').hidden=true;$('seasonHub').hidden=true;$('game').hidden=true;$('builder').hidden=false;builderMode(false);renderBuilder();
 }
 function selectDynasty(id){
  const d=dynasties.find(x=>x.id===id);if(!d)return;
@@ -681,7 +735,7 @@ function showDynasties(message=''){
  const cards=dynasties.map(d=>{
   const v=d.season,status=v.phase==='complete'?'Season complete':v.phase==='playoffs'?'Playoffs':'Week '+v.week;
   const active=v.active?.game,progress=active&&active.plays<60?' · Game saved at play '+active.plays:active?.plays===60?' · Final score ready':'';
-  return '<div class="dynastycard"><div class="dynastyinfo">'+helmetArt(v.colors)+'<div><div class="dynastybadge">'+(d.id===activeDynastyId?'CURRENT DYNASTY':'SAVED DYNASTY')+'</div><h3>Dynasty '+d.id+'</h3><p>Season '+v.number+' · '+status+' · '+dynastyRecord(v)+'</p><p>'+v.trophies+' championship'+(v.trophies===1?'':'s')+progress+'</p></div></div><div class="dynastyactions"><button data-load-dynasty="'+d.id+'">Continue</button><button class="deletebtn" data-delete-dynasty="'+d.id+'">Delete</button></div>'+(deletePending===d.id?'<div class="confirmdelete"><strong>Delete Dynasty '+d.id+'?</strong><p>This permanently removes its games, records and trophies from this browser.</p><div class="dynastyactions"><button class="secondary" data-cancel-delete="1">Keep dynasty</button><button class="deletebtn" data-confirm-delete="'+d.id+'">Yes, delete</button></div></div>':'')+'</div>'
+  return '<div class="dynastycard"><div class="dynastyinfo">'+helmetArt(v.colors)+'<div><div class="dynastybadge">'+(d.id===activeDynastyId?'CURRENT DYNASTY':'SAVED DYNASTY')+'</div><h3>'+esc(v.teams[0].name)+' · Dynasty '+d.id+'</h3><p>Season '+v.number+' · '+status+' · '+dynastyRecord(v)+'</p><p>'+v.trophies+' championship'+(v.trophies===1?'':'s')+progress+'</p></div></div><div class="dynastyactions"><button data-load-dynasty="'+d.id+'">Continue</button><button class="deletebtn" data-delete-dynasty="'+d.id+'">Delete</button></div>'+(deletePending===d.id?'<div class="confirmdelete"><strong>Delete Dynasty '+d.id+'?</strong><p>This permanently removes its games, records and trophies from this browser.</p><div class="dynastyactions"><button class="secondary" data-cancel-delete="1">Keep dynasty</button><button class="deletebtn" data-confirm-delete="'+d.id+'">Yes, delete</button></div></div>':'')+'</div>'
  }).join('');
  $('dynastyHub').innerHTML='<div class="hubhead"><div><h1>YOUR DYNASTIES</h1><small>Little Playcaller</small></div><button id="dynastyMenu" class="secondary">Main menu</button></div><button id="newDynasty" class="wide">+ Start new dynasty</button>'+(cards||'<div class="seasoncard"><p>No saved dynasties yet. Start one to play your first season.</p></div>')+'<p class="muted">'+(message|| (storeAvailable?'Each dynasty is saved separately on this browser.':'Browser storage is unavailable. Progress may not be saved.'))+'</p>';
  $('dynastyMenu').onclick=()=>{deletePending=null;openBuilder()};$('newDynasty').onclick=()=>{deletePending=null;beginDynasty()};
@@ -762,11 +816,9 @@ function showNewAwards(){
 }
 
 function makeLeague(colors){
- const pool=palette.map(p=>p[1]).filter(c=>!colors.includes(c)),names=shuffle(['Sharks','Dragons','Wolves','Hawks','Bears','Vipers','Rhinos','Titans','Falcons','Stallions','Bison','Panthers']);
- const teams=[{name:'Your team',colors:colors.slice()}];
- const strong=shuffle(pool.filter(c=>colorDistance(c,colors[0])>125));
- const primary=strong.concat(shuffle(pool.filter(c=>!strong.includes(c))));
- for(let i=0;i<9;i++){const a=primary[i];const b=shuffle(pool.filter(c=>c!==a&&colorDistance(c,a)>100))[0]||pool.find(c=>c!==a);teams.push({name:names[i],colors:[a,b]})}
+ const teams=[{name:safeName(season?.teams[0].name||teamName),colors:colors.slice()}];
+ const available=shuffle(TEAM_PRESETS.filter(p=>!(p[1]===colors[0]&&p[2]===colors[1])));
+ for(const p of available.slice(0,9))teams.push({name:p[0],colors:p.slice(1)});
  let rotation=[0,...shuffle(Array.from({length:9},(_,i)=>i+1))],weeks=[];
  for(let w=0;w<8;w++){let games=[];for(let j=0;j<5;j++){const a=rotation[j],b=rotation[9-j];games.push({id:'w'+(w+1)+'-'+j,phase:'regular',week:w+1,a,b,rival:a===0?b:b===0?a:null,result:null})}weeks.push(games);rotation=[rotation[0],rotation[9],...rotation.slice(1,9)]}
  return {version:1,number:(season?.number||0)+1,trophies:season?.trophies||0,colors:colors.slice(),teams,weeks,playoffs:[],phase:'regular',week:1,active:null,champion:null,reason:null,career:season?ensureCareer(season):freshCareer()};
@@ -817,13 +869,13 @@ function showHub(){
  const career=ensureCareer(season);saveSeason();
  const rankings=standings(),overall=standings(true).find(r=>r.id===0),rank=rankings.findIndex(r=>r.id===0)+1,f=season.active?currentFixture():nextFixture();
  const status=season.phase==='complete'?(season.champion===0?'LEAGUE CHAMPION!':season.reason==='runner-up'?'Championship runner-up':season.reason==='missed'?'Season complete · Missed playoffs':'Season complete · Eliminated'):season.phase==='playoffs'?'PLAYOFFS':'REGULAR SEASON · WEEK '+season.week;
- function row(x){let t=season.teams[x.rival],r=x.result,our=r?(x.a===0?r.a:r.b):null,their=r?(x.a===0?r.b:r.a):null,tag=r?(our>their?'W':our<their?'L':'T')+' '+our+'–'+their:season.active?.id===x.id?'In progress':x===f?'Up next':'—';return '<div class="matchrow '+(x===f&&!r?'upnext':'')+'"><small>'+fixtureLabel(x)+'</small>'+helmetArt(t.colors)+'<span class="rival">'+t.name+'</span><strong class="'+(r?(our>their?'w':our<their?'l':'t'):'')+'">'+tag+'</strong></div>'}
+ function row(x){let t=season.teams[x.rival],r=x.result,our=r?(x.a===0?r.a:r.b):null,their=r?(x.a===0?r.b:r.a):null,tag=r?(our>their?'W':our<their?'L':'T')+' '+our+'–'+their:season.active?.id===x.id?'In progress':x===f?'Up next':'—';return '<div class="matchrow '+(x===f&&!r?'upnext':'')+'"><small>'+fixtureLabel(x)+'</small>'+helmetArt(t.colors)+'<span class="rival">'+esc(t.name)+'</span><strong class="'+(r?(our>their?'w':our<their?'l':'t'):'')+'">'+tag+'</strong></div>'}
  let nextHtml='';
- if(f&&(!f.result||season.active)){let t=season.teams[f.rival],r=standings(true).find(x=>x.id===f.rival);nextHtml='<div class="seasonnext"><small>'+fixtureLabel(f)+'</small><div class="versus"><div>'+helmetArt(season.colors)+'<strong>Your team</strong>'+recordText(overall)+'</div><b>VS</b><div>'+helmetArt(matchOpponentColors(f),true)+'<strong>'+t.name+'</strong>'+recordText(r)+'</div></div><button id="seasonPlay" class="wide">'+(season.active?(f.result?'View final score':'Resume game'):'Play game')+' →</button>'+(canChangeColors()?'<button id="changeColors" class="wide secondary">Change team colors</button><p class="color-note">Same team, new look. Your record stays the same.</p>':'')+(season.active&&!f.result?'<p>Saved after play '+(season.active.game?.plays||0)+' of 60.</p>':'')+'</div>'}
- else if(season.phase==='complete')nextHtml='<div class="seasonnext"><div class="trophy">'+(season.champion===0?'🏆':'🏈')+'</div><h2>'+status+'</h2><p>League champion: '+season.teams[season.champion].name+'</p><button id="nextSeason" class="wide">Start next season →</button></div>';
- const playoffRows=season.playoffs.map(x=>'<div class="matchrow"><small>'+fixtureLabel(x)+'</small><span class="rival">'+season.teams[x.a].name+' vs '+season.teams[x.b].name+'</span><strong>'+(x.result?x.result.a+'–'+x.result.b:'TBD')+'</strong></div>').join('');
- const table=rankings.map((r,i)=>'<tr class="'+(i<4?'qualifier ':'')+(r.id===0?'yourow':'')+'"><td>'+(i+1)+'</td><td><span class="tiny" style="background:'+season.teams[r.id].colors[0]+';border-color:'+season.teams[r.id].colors[1]+'"></span>'+season.teams[r.id].name+'</td><td>'+recordText(r)+'</td><td>'+r.pf+'</td><td>'+r.pa+'</td></tr>').join('');
- $('seasonHub').innerHTML='<div class="hubhead"><div><h1>LITTLE PLAYCALLER</h1><small>DYNASTY '+activeDynastyId+' · SEASON '+season.number+'</small></div><button id="seasonMenu" class="secondary">Dynasties</button></div><div class="seasonhero">'+helmetArt(season.colors)+'<div><small>'+status+'</small><div class="record">'+recordText(overall)+'</div><p>#'+rank+' in league · '+season.trophies+' title'+(season.trophies===1?'':'s')+'</p></div></div>'+nextHtml+'<button id="trophyRoom" class="trophy-link"><span>🏆 Trophy room<small>Achievements and career milestones</small></span><span class="trophy-count">'+career.unlocked.length+'/'+AWARDS.length+' →</span></button><div class="seasoncard"><h3>Your schedule</h3>'+season.weeks.map(w=>row(w.find(hasUser))).join('')+'</div>'+(playoffRows?'<div class="seasoncard"><h3>Playoff bracket</h3>'+playoffRows+'</div>':'')+'<div class="seasoncard"><h3>League standings</h3><p class="muted">Top 4 qualify · Regular-season results only</p><table><thead><tr><th>#</th><th>Team</th><th>W–L</th><th>PF</th><th>PA</th></tr></thead><tbody>'+table+'</tbody></table></div><div class="seasoncard"><details><summary>League scores</summary>'+season.weeks.filter(w=>w.some(x=>x.result)).map((w,i)=>'<p><strong>Week '+(i+1)+'</strong></p>'+w.map(x=>'<div class="matchrow"><span class="rival">'+season.teams[x.a].name+' vs '+season.teams[x.b].name+'</span><strong>'+(x.result?x.result.a+'–'+x.result.b:'—')+'</strong></div>').join('')).join('')+'</details></div><p class="muted">'+(storeAvailable?'Progress saved on this browser.':'Browser storage unavailable. Progress may be lost when you close the page.')+'</p>';
+ if(f&&(!f.result||season.active)){let t=season.teams[f.rival],r=standings(true).find(x=>x.id===f.rival);nextHtml='<div class="seasonnext"><small>'+fixtureLabel(f)+'</small><div class="versus"><div>'+helmetArt(season.colors)+'<strong>'+esc(season.teams[0].name)+'</strong>'+recordText(overall)+'</div><b>VS</b><div>'+helmetArt(matchOpponentColors(f),true)+'<strong>'+esc(t.name)+'</strong>'+recordText(r)+'</div></div><button id="seasonPlay" class="wide">'+(season.active?(f.result?'View final score':'Resume game'):'Play game')+' →</button>'+(canChangeColors()?'<button id="changeColors" class="wide secondary">Change team name &amp; colors</button><p class="color-note">Same team, new look. Your record stays the same.</p>':'')+(season.active&&!f.result?'<p>Saved after play '+(season.active.game?.plays||0)+' of 60.</p>':'')+'</div>'}
+ else if(season.phase==='complete')nextHtml='<div class="seasonnext"><div class="trophy">'+(season.champion===0?'🏆':'🏈')+'</div><h2>'+status+'</h2><p>League champion: '+esc(season.teams[season.champion].name)+'</p><button id="nextSeason" class="wide">Start next season →</button></div>';
+ const playoffRows=season.playoffs.map(x=>'<div class="matchrow"><small>'+fixtureLabel(x)+'</small><span class="rival">'+esc(season.teams[x.a].name)+' vs '+esc(season.teams[x.b].name)+'</span><strong>'+(x.result?x.result.a+'–'+x.result.b:'TBD')+'</strong></div>').join('');
+ const table=rankings.map((r,i)=>'<tr class="'+(i<4?'qualifier ':'')+(r.id===0?'yourow':'')+'"><td>'+(i+1)+'</td><td><span class="tiny" style="background:'+season.teams[r.id].colors[0]+';border-color:'+season.teams[r.id].colors[1]+'"></span>'+esc(season.teams[r.id].name)+'</td><td>'+recordText(r)+'</td><td>'+r.pf+'</td><td>'+r.pa+'</td></tr>').join('');
+ $('seasonHub').innerHTML='<div class="hubhead"><div><h1>LITTLE PLAYCALLER</h1><small>DYNASTY '+activeDynastyId+' · SEASON '+season.number+'</small></div><button id="seasonMenu" class="secondary">Dynasties</button></div><div class="seasonhero">'+helmetArt(season.colors)+'<div><small>'+status+'</small><div class="record">'+recordText(overall)+'</div><p>#'+rank+' in league · '+season.trophies+' title'+(season.trophies===1?'':'s')+'</p></div></div>'+nextHtml+'<button id="trophyRoom" class="trophy-link"><span>🏆 Trophy room<small>Achievements and career milestones</small></span><span class="trophy-count">'+career.unlocked.length+'/'+AWARDS.length+' →</span></button><div class="seasoncard"><h3>Your schedule</h3>'+season.weeks.map(w=>row(w.find(hasUser))).join('')+'</div>'+(playoffRows?'<div class="seasoncard"><h3>Playoff bracket</h3>'+playoffRows+'</div>':'')+'<div class="seasoncard"><h3>League standings</h3><p class="muted">Top 4 qualify · Regular-season results only</p><table><thead><tr><th>#</th><th>Team</th><th>W–L</th><th>PF</th><th>PA</th></tr></thead><tbody>'+table+'</tbody></table></div><div class="seasoncard"><details><summary>League scores</summary>'+season.weeks.filter(w=>w.some(x=>x.result)).map((w,i)=>'<p><strong>Week '+(i+1)+'</strong></p>'+w.map(x=>'<div class="matchrow"><span class="rival">'+esc(season.teams[x.a].name)+' vs '+esc(season.teams[x.b].name)+'</span><strong>'+(x.result?x.result.a+'–'+x.result.b:'—')+'</strong></div>').join('')).join('')+'</details></div><p class="muted">'+(storeAvailable?'Progress saved on this browser.':'Browser storage unavailable. Progress may be lost when you close the page.')+'</p>';
  $('seasonMenu').onclick=()=>{deletePending=null;showDynasties()};$('trophyRoom').onclick=showTrophyRoom;
  if(f&&(!f.result||season.active))$('seasonPlay').onclick=playSeason;
  if(canChangeColors())$('changeColors').onclick=editColors;
@@ -831,7 +883,7 @@ function showHub(){
 }
 function playSeason(){
  const f=season.active?currentFixture():nextFixture();if(!f)return;
- closeOverlay();token++;inSeason=true;selectedMode='full';team=season.colors.slice();opponent=season.active?.opponentColors?.slice()||(season.active?season.teams[f.rival].colors.slice():matchOpponentColors(f));
+ closeOverlay();token++;inSeason=true;selectedMode='full';team=season.colors.slice();teamName=safeName(season.teams[0].name);opponentName=season.teams[f.rival].name;opponent=season.active?.opponentColors?.slice()||(season.active?season.teams[f.rival].colors.slice():matchOpponentColors(f));
  paint($('ownDot'),team);paint($('oppDot'),opponent);paint($('matchOwn'),team);paint($('matchOpp'),opponent);
  $('builder').hidden=true;$('seasonHub').hidden=true;$('game').hidden=false;$('seasonTag').hidden=false;$('seasonTag').textContent=fixtureLabel(f)+' · '+season.teams[f.rival].name;$('reset').textContent='Season';
  if(season.active?.game){g=JSON.parse(JSON.stringify(season.active.game));arrange();board();draw();controls();if(g.plays===60)showFinal()}
@@ -842,5 +894,5 @@ $('seasonStart').onclick=createDynasty;
 $('resumeSeason').onclick=()=>{deletePending=null;showDynasties()};
 
 $('startGame').onclick=()=>startGame('full');$('practiceGame').onclick=()=>startGame('practice');
-$('reset').onclick=()=>{if(inSeason){if(g.stage==='live')return;saveActive();showHub()}else openBuilder()};$('controls').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.book!==undefined)return chooseBook(b.dataset.book);if(b.dataset.bookchoice!==undefined)return bookChoice(+b.dataset.bookchoice);if(b.dataset.def!==undefined)return defensiveCall(+b.dataset.def);if(b.dataset.kick!==undefined)return specialKick(b.dataset.kick);if(b.dataset.simplechoice!==undefined)return chooseSimple(+b.dataset.simplechoice);let a=b.dataset.act;if(a==='new'&&g.stage==='result')return showFinal();if(a==='next'&&g.stage==='result')return next();if(a==='bookrun'||a==='bookpass')return bookMenu(a==='bookrun'?'run':'pass');if(a==='booksnap')return bookSnap();if(a==='simplesnap')return simpleSnap();if(a==='snap')return defensiveSnap();if(a==='defback'&&g.stage==='defready'){g.stage='call';draw();controls();saveActive();return}if(['run','pass','call'].includes(a)&&g.stage!=='live'&&g.side==='off'){g.stage=a;g.book=null;g.bookChoice=null;g.simpleChoice=null;arrange();draw();controls();saveActive()}});bootSeason();
+$('reset').onclick=()=>{if(inSeason){if(g.stage==='live')return;saveActive();showHub()}else openBuilder()};$('controls').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.book!==undefined)return chooseBook(b.dataset.book,Number(b.dataset.target));if(b.dataset.bookchoice!==undefined)return bookChoice(+b.dataset.bookchoice);if(b.dataset.def!==undefined)return defensiveCall(+b.dataset.def);if(b.dataset.kick!==undefined)return specialKick(b.dataset.kick);if(b.dataset.simplechoice!==undefined)return chooseSimple(+b.dataset.simplechoice);let a=b.dataset.act;if(a==='new'&&g.stage==='result')return showFinal();if(a==='next'&&g.stage==='result')return next();if(a==='bookrun'||a==='bookpass')return bookMenu(a==='bookrun'?'run':'pass');if(a==='booksnap')return bookSnap();if(a==='simplesnap')return simpleSnap();if(a==='snap')return defensiveSnap();if(a==='defback'&&g.stage==='defready'){g.stage='call';draw();controls();saveActive();return}if(['run','pass','call'].includes(a)&&g.stage!=='live'&&g.side==='off'){g.stage=a;g.useBook=false;g.book=null;g.bookChoice=null;g.simpleChoice=null;arrange();draw();controls();saveActive()}});bootSeason();
 </script></body></html>
